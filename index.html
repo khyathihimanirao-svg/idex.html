@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Digital Time Capsule</title>
+  <title>2027 Time Capsule — Wishes & Memories</title>
   <style>
     :root {
       --bg: #050507;
@@ -46,38 +46,24 @@
       letter-spacing: 0.3px;
       margin-bottom: 14px;
     }
-    h1 {
-      font-size: 24px;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 22px;
-    }
-    .field { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    input, textarea {
+    h1 { font-size: 23px; line-height: 1.25; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; font-weight: 500; }
+    input, textarea, select {
       width: 100%;
       background: #07090e;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px 12px;
       color: var(--text);
       font-size: 14px;
       outline: none;
       transition: border-color 0.2s;
     }
-    input:focus, textarea:focus { border-color: var(--accent); }
-    textarea { resize: vertical; min-height: 95px; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 85px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .price-box {
       display: flex;
       justify-content: space-between;
@@ -86,7 +72,7 @@
       border: 1px dashed rgba(56, 189, 248, 0.45);
       border-radius: 12px;
       padding: 12px 14px;
-      margin: 18px 0;
+      margin: 16px 0;
       font-size: 13px;
     }
     .price-box strong { color: var(--accent); font-size: 18px; }
@@ -100,19 +86,14 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
     }
     .btn:hover { opacity: 0.92; }
-    .btn-secondary {
-      background: #1e2433;
-      color: var(--text);
-      margin-top: 10px;
-    }
+    .btn-secondary { background: #1e2433; color: var(--text); margin-top: 10px; }
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 22px 0;
+      margin: 20px 0;
       text-align: center;
     }
     .time-box {
@@ -121,17 +102,8 @@
       border-radius: 12px;
       padding: 14px 6px;
     }
-    .time-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .time-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.8px;
-      margin-top: 4px;
-    }
+    .time-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .time-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.8px; margin-top: 4px; }
     .link-box {
       background: #07090e;
       border: 1px solid var(--border);
@@ -140,7 +112,7 @@
       font-size: 12px;
       color: var(--accent);
       word-break: break-all;
-      margin: 14px 0;
+      margin: 12px 0;
     }
     .seal-card {
       background: #07090e;
@@ -150,119 +122,180 @@
       margin-bottom: 14px;
       text-align: center;
     }
-    .seal-card .from-to { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .seal-card .meta { font-size: 12px; color: var(--muted); }
-    .hidden { display: none; }
-    .footer-note {
+    .pin-info {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
       text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 16px;
+      margin-bottom: 12px;
     }
+    .hidden { display: none; }
+    .footer-note { text-align: center; font-size: 12px; color: #64748b; margin-top: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 1. CREATE CAPSULE VIEW -->
+    <!-- 1. CREATE VIEW -->
     <div id="createView">
-      <span class="badge">New Year 2027 Special</span>
-      <h1>Seal a 2027 Time Capsule</h1>
+      <span class="badge">Digital Time Capsule</span>
+      <h1>Seal a Future Wish</h1>
       <p class="subtitle">
-        Write wishes or memories for someone special. It stays locked until <strong>Dec 31, 2027</strong> and opens automatically.
+        Lock a secret message for a <strong>New Year, Birthday, or Anniversary</strong>. It opens automatically on the chosen date with your 4-digit PIN.
       </p>
 
-      <div class="field">
-        <label>Your Name (Sender)</label>
-        <input type="text" id="sender" placeholder="e.g., Kruthik" />
+      <div class="row">
+        <div class="field">
+          <label>Your Name (Sender)</label>
+          <input type="text" id="sender" placeholder="e.g., Kruthik" />
+        </div>
+        <div class="field">
+          <label>Receiver Name</label>
+          <input type="text" id="receiver" placeholder="e.g., Best Friend" />
+        </div>
       </div>
+
       <div class="field">
-        <label>Receiver Name</label>
-        <input type="text" id="receiver" placeholder="e.g., Best Friend / Sister" />
+        <label>Your Mobile or Email (For support/recovery)</label>
+        <input type="text" id="contact" placeholder="e.g., 9876543210 or email@gmail.com" />
       </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Occasion</label>
+          <select id="occasion">
+            <option value="New Year 2027">New Year 2027 (Jan 1)</option>
+            <option value="New Year Eve 2027">End of 2027 (Dec 31)</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Custom">Custom Date</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Unlock Date</label>
+          <input type="date" id="unlockDate" value="2027-01-01" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>4-Digit Secret PIN (Receiver enters this to unlock)</label>
+        <input type="password" id="pin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027" />
+      </div>
+
       <div class="field">
         <label>Secret Message & Memories</label>
-        <textarea id="message" placeholder="Write what you wish for them in 2027..."></textarea>
+        <textarea id="message" placeholder="Write your wishes or memories here..."></textarea>
       </div>
 
       <div class="price-box">
         <div>
-          <div style="font-weight:600;">Time-Lock Fee (1 Year)</div>
-          <div style="font-size:11px; color:#94a3b8;">Unlocks 31 Dec 2027, 12:00 AM</div>
+          <div style="font-weight:600;">Time-Lock Fee</div>
+          <div style="font-size:11px; color:#94a3b8;" id="feeNote">Unlocks on 2027-01-01</div>
         </div>
         <strong>₹49</strong>
       </div>
 
       <button class="btn" id="createBtn">Create & Preview Locked Link</button>
-      <div class="footer-note">Demo Mode — No payment or database connected yet</div>
+      <div class="footer-note">Demo Mode — Database connection next step</div>
     </div>
 
-    <!-- 2. SUCCESS / SHARE VIEW -->
+    <!-- 2. SUCCESS VIEW -->
     <div id="successView" class="hidden">
-      <span class="badge">Capsule Sealed (Demo)</span>
+      <span class="badge">Capsule Sealed</span>
       <h1>Your Capsule is Ready!</h1>
       <p class="subtitle">
-        Share this link with <strong id="successReceiver"></strong>. They will see the live countdown until Dec 31, 2027.
+        Share this link & 4-digit PIN with <strong id="successReceiver"></strong>. It opens automatically on <strong id="successDate"></strong>.
       </p>
       <div class="link-box" id="shareLink"></div>
+      <div class="pin-info">Secret PIN: <strong id="showPin"></strong> (Save this!)</div>
       <button class="btn" id="previewBtn">Open Locked Capsule View</button>
       <button class="btn btn-secondary" onclick="location.reload()">Create Another</button>
     </div>
 
-    <!-- 3. LOCKED CAPSULE VIEW -->
+    <!-- 3. CAPSULE VIEW -->
     <div id="capsuleView" class="hidden">
       <div style="text-align:center;">
-        <span class="badge">Locked Until Dec 31, 2027</span>
+        <span class="badge" id="capOccasion">Locked Capsule</span>
         <h1 id="capTitle">For —</h1>
       </div>
 
       <div class="seal-card">
-        <div class="from-to" id="capFrom">Sealed by —</div>
-        <div class="meta">Secret message is hidden until countdown ends</div>
+        <div style="font-size:15px; font-weight:600; margin-bottom:4px;" id="capFrom">Sealed by —</div>
+        <div style="font-size:12px; color:#94a3b8;" id="capDateLabel">Unlocks on —</div>
       </div>
 
-      <div class="countdown">
+      <div id="countdownWrap" class="countdown">
         <div class="time-box"><div class="time-num" id="d">0</div><div class="time-lbl">DAYS</div></div>
         <div class="time-box"><div class="time-num" id="h">0</div><div class="time-lbl">HRS</div></div>
         <div class="time-box"><div class="time-num" id="m">0</div><div class="time-lbl">MIN</div></div>
         <div class="time-box"><div class="time-num" id="s">0</div><div class="time-lbl">SEC</div></div>
       </div>
 
-      <div id="unlockedBox" class="hidden" style="background:#07090e; border:1px solid #38bdf8; border-radius:12px; padding:14px; font-size:14px; white-space:pre-wrap; margin-bottom:14px;"></div>
+      <!-- PIN Unlock Section (shows when countdown ends) -->
+      <div id="pinUnlockBox" class="hidden">
+        <div class="field">
+          <label>Enter 4-Digit PIN to Open Message</label>
+          <input type="password" id="enterPin" maxlength="4" inputmode="numeric" placeholder="Enter PIN" />
+        </div>
+        <button class="btn" id="unlockBtn">Unlock Message</button>
+      </div>
+
+      <div id="unlockedBox" class="hidden" style="background:#07090e; border:1px solid #38bdf8; border-radius:12px; padding:14px; font-size:14px; white-space:pre-wrap; margin-top:14px;"></div>
 
       <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
-      <div class="footer-note">Unlocks automatically on Dec 31, 2027 (00:00 IST)</div>
+      <div class="footer-note">Powered by Time Capsule</div>
     </div>
   </div>
 
   <script>
-    const unlockDate = new Date("2027-12-31T00:00:00+05:30").getTime();
-    let currentId = null;
+    const occasionEl = document.getElementById("occasion");
+    const dateEl = document.getElementById("unlockDate");
+    const feeNoteEl = document.getElementById("feeNote");
 
-    // Check if URL has ?id=
+    occasionEl.addEventListener("change", () => {
+      if (occasionEl.value === "New Year 2027") dateEl.value = "2027-01-01";
+      if (occasionEl.value === "New Year Eve 2027") dateEl.value = "2027-12-31";
+      feeNoteEl.innerText = "Unlocks on " + (dateEl.value || "chosen date");
+    });
+
+    dateEl.addEventListener("change", () => {
+      feeNoteEl.innerText = "Unlocks on " + dateEl.value;
+    });
+
+    let currentId = null;
     const params = new URLSearchParams(window.location.search);
     const urlId = params.get("id");
-    if (urlId) {
-      showCapsule(urlId);
-    }
+    if (urlId) showCapsule(urlId);
 
     document.getElementById("createBtn").addEventListener("click", () => {
       const sender = document.getElementById("sender").value.trim();
       const receiver = document.getElementById("receiver").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const occasion = occasionEl.value;
+      const unlockDate = dateEl.value;
+      const pin = document.getElementById("pin").value.trim();
       const message = document.getElementById("message").value.trim();
 
-      if (!sender || !receiver || !message) {
-        alert("Please fill Sender Name, Receiver Name, and Message.");
+      if (!sender || !receiver || !contact || !unlockDate || !message) {
+        alert("Please fill all required fields.");
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        alert("Please enter a valid 4-digit PIN (numbers only).");
         return;
       }
 
       const id = "CAP" + Math.random().toString(36).substring(2, 8).toUpperCase();
-      const capsuleData = { sender, receiver, message, createdAt: Date.now() };
-      localStorage.setItem("capsule_" + id, JSON.stringify(capsuleData));
+      const data = { sender, receiver, contact, occasion, unlockDate, pin, message, createdAt: Date.now() };
+      localStorage.setItem("capsule_" + id, JSON.stringify(data));
       currentId = id;
 
       const link = `${window.location.origin}${window.location.pathname}?id=${id}`;
       document.getElementById("successReceiver").innerText = receiver;
+      document.getElementById("successDate").innerText = unlockDate;
       document.getElementById("shareLink").innerText = link;
+      document.getElementById("showPin").innerText = pin;
 
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("successView").classList.remove("hidden");
@@ -284,18 +317,18 @@
       document.getElementById("successView").classList.add("hidden");
       document.getElementById("capsuleView").classList.remove("hidden");
 
+      document.getElementById("capOccasion").innerText = data.occasion;
       document.getElementById("capTitle").innerText = `For ${data.receiver}`;
       document.getElementById("capFrom").innerText = `Sealed by ${data.sender}`;
+      document.getElementById("capDateLabel").innerText = `Unlocks on ${data.unlockDate} (12:00 AM IST)`;
+
+      const targetTime = new Date(data.unlockDate + "T00:00:00+05:30").getTime();
 
       function updateTimer() {
-        const diff = unlockDate - Date.now();
+        const diff = targetTime - Date.now();
         if (diff <= 0) {
-          document.getElementById("unlockedBox").classList.remove("hidden");
-          document.getElementById("unlockedBox").innerText = data.message;
-          document.getElementById("d").innerText = 0;
-          document.getElementById("h").innerText = 0;
-          document.getElementById("m").innerText = 0;
-          document.getElementById("s").innerText = 0;
+          document.getElementById("countdownWrap").classList.add("hidden");
+          document.getElementById("pinUnlockBox").classList.remove("hidden");
           return;
         }
         document.getElementById("d").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -306,6 +339,18 @@
 
       updateTimer();
       setInterval(updateTimer, 1000);
+
+      document.getElementById("unlockBtn").onclick = () => {
+        const entered = document.getElementById("enterPin").value.trim();
+        if (entered === data.pin) {
+          document.getElementById("pinUnlockBox").classList.add("hidden");
+          const box = document.getElementById("unlockedBox");
+          box.innerText = data.message;
+          box.classList.remove("hidden");
+        } else {
+          alert("Wrong 4-digit PIN! Try again.");
+        }
+      };
     }
 
     function goHome() {
