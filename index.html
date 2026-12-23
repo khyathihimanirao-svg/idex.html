@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Time Capsule — Memories & Wishes</title>
+  <title>WishVault — Seal Memories for the Future</title>
   <style>
     :root {
-      --bg: #050507;
-      --card: #0f1117;
-      --border: #1e2433;
+      --bg: #03050a;
+      --card: rgba(15, 20, 32, 0.85);
+      --border: rgba(56, 189, 248, 0.18);
       --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
       --accent-dark: #0284c7;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -17,7 +18,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #0c2340 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(2, 132, 199, 0.18), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -29,11 +33,56 @@
       width: 100%;
       max-width: 480px;
       background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.06);
+      position: relative;
+      overflow: hidden;
     }
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* Brand Header */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(2,132,199,0.1));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-top: -2px;
+    }
+
     .badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.12);
@@ -45,22 +94,26 @@
       font-weight: 600;
       margin-bottom: 12px;
     }
-    h1 { font-size: 22px; margin-bottom: 6px; }
+    h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: -0.2px; }
     .subtitle { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 13px; }
     label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 500; }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
+      background: rgba(5, 8, 15, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 11px 13px;
       color: var(--text);
       font-size: 14px;
       outline: none;
+      transition: all 0.2s;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-    textarea { resize: vertical; min-height: 80px; }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    textarea { resize: vertical; min-height: 82px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* 4 Category Tabs */
@@ -71,10 +124,10 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      background: #07090e;
-      border: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       color: var(--muted);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 4px;
       font-size: 11px;
       font-weight: 600;
@@ -83,33 +136,60 @@
       transition: all 0.2s;
     }
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.15);
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(2,132,199,0.12));
       border-color: var(--accent);
-      color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
     }
 
     /* Occasion Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 14px;
     }
     .chip {
-      background: #07090e;
-      border: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       color: #cbd5e1;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 99px;
       font-size: 12px;
       cursor: pointer;
+      transition: all 0.2s;
     }
     .chip.active {
       background: var(--accent);
       color: #020617;
       border-color: var(--accent);
       font-weight: 700;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
     }
+
+    .lock-warning {
+      font-size: 11.5px;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 8, 15, 0.85);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+    .price-box strong { color: var(--accent); font-size: 18px; }
 
     .btn {
       width: 100%;
@@ -119,89 +199,111 @@
       border: none;
       border-radius: 12px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
     }
-    .btn-secondary { background: #1e2433; color: var(--text); margin-top: 8px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text);
+      margin-top: 8px;
+      box-shadow: none;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       font-size: 12px;
       color: var(--muted);
     }
     .logout-link { color: var(--accent); cursor: pointer; font-weight: 600; }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 18px 0;
+      margin: 20px 0;
       text-align: center;
     }
     .time-box {
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 4px;
+      background: rgba(5, 8, 15, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 14px 4px;
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.05);
     }
-    .time-num { font-size: 20px; font-weight: 800; color: var(--accent); }
-    .time-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; }
-    .preview-media {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .time-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .time-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: 0.6px; }
+
+    .preview-media { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .preview-media img, .preview-media video {
-      width: 80px;
-      height: 80px;
+      width: 78px;
+      height: 78px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
     .link-box {
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      background: rgba(5, 8, 15, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px;
       font-size: 12px;
       color: var(--accent);
       word-break: break-all;
-      margin: 10px 0;
+      margin: 12px 0;
     }
     .pin-card {
       background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-    .price-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #07090e;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin: 14px 0;
-      font-size: 12px;
+      padding: 12px;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 12px;
     }
-    .price-box strong { color: var(--accent); font-size: 17px; }
+    .seal-card {
+      background: rgba(5, 8, 15, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- BRAND LOGO HEADER (Visible on all screens) -->
+    <div class="brand">
+      <div class="logo-box">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 22h14"/>
+          <path d="M5 2h14"/>
+          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>
+          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">WishVault</span>
+        <span class="brand-tag">Seal Today. Open Someday.</span>
+      </div>
+    </div>
 
     <!-- 1. LOGIN PAGE -->
     <div id="loginView">
-      <span class="badge">Digital Time Capsule</span>
-      <h1>Welcome Back</h1>
-      <p class="subtitle">Login with your mobile or email to create and manage your locked wishes.</p>
+      <span class="badge">Private Digital Vault</span>
+      <h1>Welcome to WishVault</h1>
+      <p class="subtitle">Sign in to seal wishes, photos, and videos that unlock automatically on a special future date.</p>
 
       <div class="field">
         <label>Your Name</label>
@@ -212,10 +314,10 @@
         <input type="text" id="userContact" placeholder="e.g., 9876543210 or email@gmail.com" />
       </div>
       <div class="field">
-        <label>Account Password</label>
+        <label>Password</label>
         <input type="password" id="userPass" placeholder="Create or enter password" />
       </div>
-      <button class="btn" id="loginBtn">Login / Continue</button>
+      <button class="btn" id="loginBtn">Continue to WishVault →</button>
     </div>
 
     <!-- 2. CREATE CAPSULE PAGE -->
@@ -225,7 +327,7 @@
         <span class="logout-link" onclick="logout()">Logout</span>
       </div>
 
-      <span class="badge">Who is this for?</span>
+      <span class="badge">Who is this wish for?</span>
 
       <!-- 4 Category Tabs -->
       <div class="tabs">
@@ -241,7 +343,7 @@
       <div class="row">
         <div class="field">
           <label>Receiver Name</label>
-          <input type="text" id="receiver" placeholder="Name" />
+          <input type="text" id="receiver" placeholder="Receiver's name" />
         </div>
         <div class="field">
           <label>Unlock Date</label>
@@ -249,59 +351,60 @@
         </div>
       </div>
 
-      <div class="row">
-        <div class="field">
-          <label>Your (Sender) PIN</label>
-          <input type="password" id="senderPin" maxlength="4" inputmode="numeric" placeholder="e.g., 1234" />
-        </div>
-        <div class="field">
-          <label>Receiver Unlock PIN</label>
-          <input type="password" id="receiverPin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027" />
-        </div>
+      <div class="field">
+        <label>Receiver 4-Digit Unlock PIN (Share this with receiver)</label>
+        <input type="password" id="receiverPin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027" />
       </div>
 
       <div class="field">
         <label>Secret Message & Memories</label>
-        <textarea id="message" placeholder="Write your wish or special memory..."></textarea>
+        <textarea id="message" placeholder="Write your heartfelt wish or special memory..."></textarea>
       </div>
 
       <div class="field">
-        <label>Add Photos / Videos (Optional)</label>
+        <label>Attach Photos / Videos (Optional)</label>
         <input type="file" id="mediaInput" accept="image/*,video/*" multiple />
         <div class="preview-media" id="mediaPreview"></div>
+      </div>
+
+      <div class="lock-warning">
+        <strong>One-Time Seal:</strong> Once sealed, you cannot edit or delete this message. Check everything carefully before locking.
       </div>
 
       <div class="price-box">
         <div>
           <div style="font-weight:600;" id="selectedLabel">Partner — Birthday</div>
-          <div style="color:#94a3b8; font-size:11px;">Locks until selected date</div>
+          <div style="color:#94a3b8; font-size:11px;">Permanently sealed until chosen date</div>
         </div>
         <strong>₹49</strong>
       </div>
 
-      <button class="btn" id="createBtn">Seal Capsule & Get Link</button>
+      <button class="btn" id="createBtn">Seal Capsule Forever</button>
     </div>
 
     <!-- 3. SUCCESS PAGE -->
     <div id="successView" class="hidden">
-      <span class="badge">Capsule Sealed!</span>
-      <h1>Ready to Share</h1>
-      <p class="subtitle">Share the link and <strong>Receiver PIN</strong> with <strong id="successReceiver"></strong>.</p>
+      <span class="badge">Sealed & Locked</span>
+      <h1>WishVault Created!</h1>
+      <p class="subtitle">Share this link and <strong>Receiver PIN</strong> with <strong id="successReceiver"></strong>. It opens automatically on <strong id="successDate"></strong>.</p>
       <div class="link-box" id="shareLink"></div>
       <div class="pin-card">
-        Receiver Unlock PIN: <strong id="showReceiverPin" style="color:#38bdf8;"></strong><br/>
-        Your Sender PIN: <strong id="showSenderPin"></strong> (Keep private)
+        Receiver Unlock PIN: <strong id="showReceiverPin" style="color:#38bdf8; font-size:16px; letter-spacing:2px;"></strong>
       </div>
       <button class="btn" id="previewBtn">Preview Receiver Screen</button>
-      <button class="btn btn-secondary" onclick="showCreate()">Create Another Capsule</button>
+      <button class="btn btn-secondary" onclick="showCreate()">Create Another WishVault</button>
     </div>
 
     <!-- 4. RECEIVER LOCKED / UNLOCKED VIEW -->
     <div id="capsuleView" class="hidden">
       <div style="text-align:center;">
-        <span class="badge" id="capBadge">Time Capsule</span>
+        <span class="badge" id="capBadge">WishVault</span>
         <h1 id="capTitle">For —</h1>
-        <p class="subtitle" id="capMeta">From —</p>
+      </div>
+
+      <div class="seal-card">
+        <div style="font-size:14px; font-weight:600;" id="capMeta">Sealed by —</div>
+        <div style="font-size:12px; color:#94a3b8; margin-top:4px;" id="capDateText">Unlocks on —</div>
       </div>
 
       <div id="countdownWrap" class="countdown">
@@ -311,23 +414,21 @@
         <div class="time-box"><div class="time-num" id="s">0</div><div class="time-lbl">SEC</div></div>
       </div>
 
-      <!-- PIN Unlock Box -->
       <div id="pinUnlockBox" class="hidden">
         <div class="field">
-          <label>Enter Receiver 4-Digit PIN to Open</label>
+          <label>Enter 4-Digit Receiver PIN to Unlock</label>
           <input type="password" id="enterPin" maxlength="4" inputmode="numeric" placeholder="Enter PIN" />
         </div>
-        <button class="btn" id="unlockBtn">Unlock Capsule</button>
+        <button class="btn" id="unlockBtn">Unlock WishVault</button>
       </div>
 
-      <div id="unlockedBox" class="hidden" style="background:#07090e; border:1px solid #38bdf8; border-radius:12px; padding:14px; margin-top:14px;">
-        <div id="unlockedMsg" style="font-size:14px; white-space:pre-wrap;"></div>
+      <div id="unlockedBox" class="hidden" style="background:rgba(5,8,15,0.9); border:1px solid #38bdf8; border-radius:14px; padding:16px; margin-top:14px;">
+        <div id="unlockedMsg" style="font-size:14px; line-height:1.6; white-space:pre-wrap;"></div>
         <div id="unlockedMedia" class="preview-media" style="margin-top:12px;"></div>
       </div>
 
       <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
     </div>
-
   </div>
 
   <script>
@@ -343,7 +444,6 @@
     let uploadedMedia = [];
     let currentId = null;
 
-    // Render Occasion Chips
     function renderOccasions() {
       const wrap = document.getElementById("occasionChips");
       wrap.innerHTML = "";
@@ -377,7 +477,6 @@
       };
     });
 
-    // Media preview
     document.getElementById("mediaInput").addEventListener("change", (e) => {
       const preview = document.getElementById("mediaPreview");
       preview.innerHTML = "";
@@ -398,12 +497,11 @@
       });
     });
 
-    // Check URL or Login session
     const params = new URLSearchParams(window.location.search);
     const urlId = params.get("id");
     if (urlId) {
       showCapsule(urlId);
-    } else if (localStorage.getItem("tc_user")) {
+    } else if (localStorage.getItem("wv_user")) {
       showCreate();
     }
 
@@ -415,12 +513,12 @@
         alert("Please fill Name, Mobile/Email, and Password.");
         return;
       }
-      localStorage.setItem("tc_user", JSON.stringify({ name, contact }));
+      localStorage.setItem("wv_user", JSON.stringify({ name, contact }));
       showCreate();
     };
 
     function showCreate() {
-      const user = JSON.parse(localStorage.getItem("tc_user") || "{}");
+      const user = JSON.parse(localStorage.getItem("wv_user") || "{}");
       document.getElementById("displayUser").innerText = user.name || "User";
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("successView").classList.add("hidden");
@@ -430,15 +528,14 @@
     }
 
     function logout() {
-      localStorage.removeItem("tc_user");
+      localStorage.removeItem("wv_user");
       location.reload();
     }
 
     document.getElementById("createBtn").onclick = () => {
-      const user = JSON.parse(localStorage.getItem("tc_user") || "{}");
+      const user = JSON.parse(localStorage.getItem("wv_user") || "{}");
       const receiver = document.getElementById("receiver").value.trim();
       const unlockDate = document.getElementById("unlockDate").value;
-      const senderPin = document.getElementById("senderPin").value.trim();
       const receiverPin = document.getElementById("receiverPin").value.trim();
       const message = document.getElementById("message").value.trim();
 
@@ -446,34 +543,33 @@
         alert("Please fill Receiver Name, Date, and Message.");
         return;
       }
-      if (!/^\d{4}$/.test(senderPin) || !/^\d{4}$/.test(receiverPin)) {
-        alert("Both Sender PIN and Receiver PIN must be 4 digits.");
+      if (!/^\d{4}$/.test(receiverPin)) {
+        alert("Receiver PIN must be exactly 4 digits.");
         return;
       }
-      if (senderPin === receiverPin) {
-        alert("Please set a different PIN for Receiver and Sender.");
+      if (!confirm("Once sealed, you cannot edit or delete this message. Continue?")) {
         return;
       }
 
-      const id = "CAP" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const id = "WV" + Math.random().toString(36).substring(2, 8).toUpperCase();
       const data = {
         sender: user.name || "Sender",
         receiver,
         category: selectedCat,
         occasion: selectedOccasion,
         unlockDate,
-        senderPin,
         receiverPin,
-        message
+        message,
+        locked: true
       };
       localStorage.setItem("capsule_" + id, JSON.stringify(data));
       window._tempMedia = uploadedMedia;
       currentId = id;
 
       document.getElementById("successReceiver").innerText = receiver;
+      document.getElementById("successDate").innerText = unlockDate;
       document.getElementById("shareLink").innerText = `${window.location.origin}${window.location.pathname}?id=${id}`;
       document.getElementById("showReceiverPin").innerText = receiverPin;
-      document.getElementById("showSenderPin").innerText = senderPin;
 
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("successView").classList.remove("hidden");
@@ -498,7 +594,8 @@
 
       document.getElementById("capBadge").innerText = `${data.category} • ${data.occasion}`;
       document.getElementById("capTitle").innerText = `For ${data.receiver}`;
-      document.getElementById("capMeta").innerText = `Sealed by ${data.sender} • Unlocks ${data.unlockDate}`;
+      document.getElementById("capMeta").innerText = `Sealed by ${data.sender}`;
+      document.getElementById("capDateText").innerText = `Unlocks on ${data.unlockDate} (12:00 AM IST)`;
 
       const targetTime = new Date(data.unlockDate + "T00:00:00+05:30").getTime();
 
