@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
       --bg: #030407;
@@ -236,6 +237,164 @@
     }
     .logout-link { color: var(--gold); cursor: pointer; font-weight: 600; }
 
+    /* === HOPEVAULT LOCKING ANIMATION === */
+    .anim-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px 10px;
+      min-height: 290px;
+      position: relative;
+    }
+    .anim-status {
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #f5c451;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .envelope-scene {
+      position: relative;
+      width: 210px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anim-letter {
+      position: absolute;
+      width: 150px;
+      height: 92px;
+      background: linear-gradient(160deg, #fffdf5, #f5e6c4);
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      padding: 10px;
+      top: 0;
+      z-index: 2;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transform: translateY(-42px);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .anim-letter::before {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .anim-letter::after {
+      content: "";
+      display: block;
+      width: 85%;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 4px;
+      box-shadow: 0 11px 0 #e2e8f0, 0 22px 0 #e2e8f0;
+    }
+    .anim-letter.show { opacity: 1; }
+    .anim-letter.slide-in { transform: translateY(30px) scale(0.92); }
+    .anim-envelope {
+      position: absolute;
+      bottom: 8px;
+      width: 186px;
+      height: 112px;
+      background: linear-gradient(145deg, #161c2e, #0a0d16);
+      border: 1.5px solid rgba(245, 196, 81, 0.55);
+      border-radius: 10px;
+      z-index: 3;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.7);
+      overflow: hidden;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .anim-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 62px;
+      background: linear-gradient(180deg, rgba(245, 196, 81, 0.16), transparent);
+      clip-path: polygon(0 0, 50% 95%, 100% 0);
+      border-bottom: 1px solid rgba(245, 196, 81, 0.25);
+    }
+    .anim-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde68a 0%, #f5c451 55%, #b47b15 100%);
+      border: 2px solid #fff7d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #090a0f;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      z-index: 5;
+      transform: translate(-50%, -50%) scale(2.6);
+      opacity: 0;
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.7);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .anim-stamp.stamped {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    .envelope-scene.to-machine .anim-envelope,
+    .envelope-scene.to-machine .anim-letter,
+    .envelope-scene.to-machine .anim-stamp {
+      transform: translateY(72px) scale(0.35);
+      opacity: 0;
+    }
+    .anim-machine {
+      width: 240px;
+      background: linear-gradient(160deg, rgba(20, 26, 42, 0.96), rgba(6, 8, 14, 0.98));
+      border: 1.5px solid rgba(245, 196, 81, 0.45);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-top: -10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.8), 0 0 26px rgba(245, 196, 81, 0.1);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.5s ease;
+    }
+    .anim-machine.active { opacity: 1; transform: translateY(0) scale(1); }
+    .machine-slot {
+      width: 72%;
+      height: 6px;
+      margin: 0 auto 12px;
+      background: #020408;
+      border-radius: 99px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+    }
+    .machine-screen {
+      background: #03050a;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: #5eead4;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 14px rgba(94, 234, 212, 0.12);
+    }
+    .machine-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
     /* PREMIUM RECEIVER VAULT CARD */
     .vault-hero {
       position: relative;
@@ -265,11 +424,7 @@
       -webkit-text-fill-color: transparent;
       margin: 6px 0 4px;
     }
-    .vault-from {
-      font-size: 13px;
-      color: #cbd5e1;
-      letter-spacing: 0.2px;
-    }
+    .vault-from { font-size: 13px; color: #cbd5e1; letter-spacing: 0.2px; }
     .vault-divider {
       height: 1px;
       width: 60%;
@@ -331,30 +486,71 @@
       font-weight: 600;
     }
 
-    /* UNLOCKED LUXURY LETTER CARD */
-    .unlocked-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(245, 196, 81, 0.08), rgba(6, 8, 14, 0.96));
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      border-radius: 20px;
-      padding: 20px 18px;
-      margin-top: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(245, 196, 81, 0.04);
+    /* SIDE-BY-SIDE UNLOCKED MEMORY CARD + DOWNLOAD */
+    .memory-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-top: 12px;
     }
-    .unlocked-card::before {
-      content: "UNLOCKED MEMORY";
-      display: block;
+    .memory-layout.no-media { grid-template-columns: 1fr; }
+    .memory-card-visual {
+      background: linear-gradient(155deg, rgba(245, 196, 81, 0.12), rgba(6, 8, 14, 0.98));
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: inset 0 0 24px rgba(245, 196, 81, 0.06);
+    }
+    .memory-card-header {
       font-size: 10px;
-      letter-spacing: 2px;
-      color: var(--gold);
+      letter-spacing: 1.8px;
+      color: #f5c451;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
     .unlocked-msg {
-      font-size: 14.5px;
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.65;
       color: #f1f5f9;
       white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .memory-card-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(245, 196, 81, 0.2);
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .memory-media-side {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .memory-media-side img,
+    .memory-media-side video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      object-fit: cover;
+      max-height: 180px;
+    }
+    .btn-download {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      background: rgba(245, 196, 81, 0.14);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
     }
 
     .preview-media { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -385,6 +581,9 @@
       margin-bottom: 14px;
     }
     .hidden { display: none; }
+    @media (max-width: 420px) {
+      .memory-layout { grid-template-columns: 1fr 0.85fr; gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -498,6 +697,25 @@
       <button class="btn" id="createBtn">Lock HopeVault Forever • ₹99</button>
     </div>
 
+    <!-- 2.5. LOCKING ANIMATION VIEW -->
+    <div id="animView" class="hidden">
+      <div class="anim-stage">
+        <div class="anim-status" id="animStatus">Preparing your letter...</div>
+
+        <div class="envelope-scene" id="envScene">
+          <div class="anim-letter" id="animLetter"></div>
+          <div class="anim-envelope" id="animEnv"></div>
+          <div class="anim-stamp" id="animStamp">HV</div>
+        </div>
+
+        <div class="anim-machine" id="animMachine">
+          <div class="machine-slot"></div>
+          <div class="machine-screen" id="machineTimer">LOCKING...</div>
+          <div class="machine-sub" id="machineSub">HopeVault Time-Lock Engine</div>
+        </div>
+      </div>
+    </div>
+
     <!-- 3. SUCCESS PAGE -->
     <div id="successView" class="hidden">
       <span class="badge">Locked & Ready</span>
@@ -540,9 +758,19 @@
         <button class="btn" id="unlockBtn">Unlock HopeVault</button>
       </div>
 
-      <div id="unlockedBox" class="unlocked-card hidden">
-        <div id="unlockedMsg" class="unlocked-msg"></div>
-        <div id="unlockedMedia" class="preview-media"></div>
+      <div id="unlockedBox" class="hidden" style="margin-top:14px;">
+        <div id="captureArea" class="memory-layout">
+          <div class="memory-card-visual">
+            <div class="memory-card-header" id="cardOccasion">HopeVault Memory</div>
+            <div id="unlockedMsg" class="unlocked-msg"></div>
+            <div class="memory-card-footer">
+              <span id="cardFrom">—</span>
+              <span id="cardDate">—</span>
+            </div>
+          </div>
+          <div id="unlockedMedia" class="memory-media-side"></div>
+        </div>
+        <button class="btn-download" id="downloadCardBtn">⬇ Download Memory Card (PNG)</button>
       </div>
 
       <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
@@ -641,6 +869,7 @@
       const user = JSON.parse(localStorage.getItem("hv_user") || "{}");
       document.getElementById("displayUser").innerText = user.name || "User";
       document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("animView").classList.add("hidden");
       document.getElementById("successView").classList.add("hidden");
       document.getElementById("capsuleView").classList.add("hidden");
       document.getElementById("createView").classList.remove("hidden");
@@ -692,8 +921,55 @@
       document.getElementById("showReceiverPin").innerText = receiverPin;
 
       document.getElementById("createView").classList.add("hidden");
-      document.getElementById("successView").classList.remove("hidden");
+      runLockAnimation(unlockDate);
     };
+
+    function runLockAnimation(targetDateStr) {
+      const animView = document.getElementById("animView");
+      const status = document.getElementById("animStatus");
+      const letter = document.getElementById("animLetter");
+      const stamp = document.getElementById("animStamp");
+      const envScene = document.getElementById("envScene");
+      const machine = document.getElementById("animMachine");
+      const machineTimer = document.getElementById("machineTimer");
+      const machineSub = document.getElementById("machineSub");
+
+      animView.classList.remove("hidden");
+      letter.classList.remove("show", "slide-in");
+      stamp.classList.remove("stamped");
+      envScene.classList.remove("to-machine");
+      machine.classList.remove("active");
+
+      status.innerText = "1/4 • Placing your letter inside...";
+      setTimeout(() => { letter.classList.add("show"); }, 150);
+      setTimeout(() => { letter.classList.add("slide-in"); }, 550);
+
+      setTimeout(() => {
+        status.innerText = "2/4 • Applying HopeVault Gold Stamp...";
+        stamp.classList.add("stamped");
+      }, 1550);
+
+      setTimeout(() => {
+        status.innerText = "3/4 • Moving into Time-Lock Machine...";
+        machine.classList.add("active");
+        envScene.classList.add("to-machine");
+      }, 2450);
+
+      setTimeout(() => {
+        status.innerText = "4/4 • Time-Lock Activated!";
+        const targetTime = new Date(targetDateStr + "T00:00:00+05:30").getTime();
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        machineTimer.innerText = `${days}D : ${pad(hrs)}H SET`;
+        machineSub.innerText = `Unlocks ${targetDateStr} • 12:00 AM IST`;
+      }, 3350);
+
+      setTimeout(() => {
+        animView.classList.add("hidden");
+        document.getElementById("successView").classList.remove("hidden");
+      }, 4700);
+    }
 
     document.getElementById("previewBtn").onclick = () => {
       if (currentId) showCapsule(currentId);
@@ -709,6 +985,7 @@
 
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("createView").classList.add("hidden");
+      document.getElementById("animView").classList.add("hidden");
       document.getElementById("successView").classList.add("hidden");
       document.getElementById("capsuleView").classList.remove("hidden");
 
@@ -740,19 +1017,50 @@
         if (entered === data.receiverPin) {
           document.getElementById("pinUnlockBox").classList.add("hidden");
           document.getElementById("unlockedBox").classList.remove("hidden");
+
+          document.getElementById("cardOccasion").innerText = `${data.category} • ${data.occasion}`;
           document.getElementById("unlockedMsg").innerText = data.message;
+          document.getElementById("cardFrom").innerText = `From: ${data.sender}`;
+          document.getElementById("cardDate").innerText = data.unlockDate;
+
+          const layout = document.getElementById("captureArea");
           const mWrap = document.getElementById("unlockedMedia");
           mWrap.innerHTML = "";
-          (window._tempMedia || []).forEach(m => {
-            if (m.type.startsWith("image/")) {
-              const img = document.createElement("img"); img.src = m.url; mWrap.appendChild(img);
-            } else if (m.type.startsWith("video/")) {
-              const vid = document.createElement("video"); vid.src = m.url; vid.controls = true; mWrap.appendChild(vid);
-            }
-          });
+          const mediaList = window._tempMedia || [];
+
+          if (mediaList.length === 0) {
+            layout.classList.add("no-media");
+          } else {
+            layout.classList.remove("no-media");
+            mediaList.forEach(m => {
+              if (m.type.startsWith("image/")) {
+                const img = document.createElement("img");
+                img.src = m.url;
+                mWrap.appendChild(img);
+              } else if (m.type.startsWith("video/")) {
+                const vid = document.createElement("video");
+                vid.src = m.url;
+                vid.controls = true;
+                mWrap.appendChild(vid);
+              }
+            });
+          }
         } else {
           alert("Wrong Receiver PIN!");
         }
+      };
+
+      document.getElementById("downloadCardBtn").onclick = async () => {
+        const area = document.getElementById("captureArea");
+        const canvas = await html2canvas(area, {
+          backgroundColor: "#04060c",
+          scale: 2,
+          useCORS: true
+        });
+        const link = document.createElement("a");
+        link.download = `HopeVault-${data.receiver}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
       };
     }
 
