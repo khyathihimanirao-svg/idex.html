@@ -237,162 +237,194 @@
     }
     .logout-link { color: var(--gold); cursor: pointer; font-weight: 600; }
 
-    /* === HOPEVAULT LOCKING ANIMATION === */
-    .anim-stage {
+    /* === FULL-SCREEN CINEMATIC LOCKING ANIMATION === */
+    .cinematic-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #111524 0%, #020306 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 10px 10px;
-      min-height: 290px;
-      position: relative;
+      padding: 24px;
+      overflow: hidden;
+      transition: opacity 0.6s ease;
+    }
+    .cinematic-overlay.hidden { display: none; }
+    .cinematic-overlay.shake {
+      animation: stampShake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes stampShake {
+      10%, 90% { transform: translate3d(-2px, 1px, 0); }
+      20%, 80% { transform: translate3d(3px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 3px, 0); }
+      40%, 60% { transform: translate3d(4px, -2px, 0); }
     }
     .anim-status {
-      font-size: 12px;
-      letter-spacing: 1.4px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: #f5c451;
+      color: #fde68a;
       font-weight: 700;
-      margin-bottom: 18px;
+      margin-bottom: 30px;
       text-align: center;
+      text-shadow: 0 0 20px rgba(245, 196, 81, 0.45);
     }
     .envelope-scene {
       position: relative;
-      width: 210px;
-      height: 150px;
+      width: 280px;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     }
     .anim-letter {
       position: absolute;
-      width: 150px;
-      height: 92px;
-      background: linear-gradient(160deg, #fffdf5, #f5e6c4);
-      border: 1px solid #d4af37;
-      border-radius: 6px;
-      padding: 10px;
-      top: 0;
+      width: 210px;
+      height: 130px;
+      background: linear-gradient(160deg, #fffdf7 0%, #f3e3bf 100%);
+      border: 1.5px solid #d4af37;
+      border-radius: 8px;
+      padding: 16px;
+      top: -10px;
       z-index: 2;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-      transform: translateY(-42px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      transform: translateY(-75px);
       opacity: 0;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
     .anim-letter::before {
       content: "";
       display: block;
-      width: 60%;
-      height: 5px;
-      background: #cbd5e1;
+      width: 55%;
+      height: 6px;
+      background: #b89f6b;
       border-radius: 4px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
     .anim-letter::after {
       content: "";
       display: block;
       width: 85%;
-      height: 5px;
+      height: 6px;
       background: #cbd5e1;
       border-radius: 4px;
-      box-shadow: 0 11px 0 #e2e8f0, 0 22px 0 #e2e8f0;
+      box-shadow: 0 15px 0 #cbd5e1, 0 30px 0 #e2e8f0;
     }
     .anim-letter.show { opacity: 1; }
-    .anim-letter.slide-in { transform: translateY(30px) scale(0.92); }
+    .anim-letter.slide-in { transform: translateY(42px) scale(0.92); }
     .anim-envelope {
       position: absolute;
-      bottom: 8px;
-      width: 186px;
-      height: 112px;
-      background: linear-gradient(145deg, #161c2e, #0a0d16);
-      border: 1.5px solid rgba(245, 196, 81, 0.55);
-      border-radius: 10px;
+      bottom: 0;
+      width: 260px;
+      height: 158px;
+      background: linear-gradient(145deg, #1b2236 0%, #090c14 100%);
+      border: 2px solid rgba(245, 196, 81, 0.65);
+      border-radius: 14px;
       z-index: 3;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.7);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 40px rgba(245, 196, 81, 0.12);
       overflow: hidden;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
     .anim-envelope::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 62px;
-      background: linear-gradient(180deg, rgba(245, 196, 81, 0.16), transparent);
-      clip-path: polygon(0 0, 50% 95%, 100% 0);
-      border-bottom: 1px solid rgba(245, 196, 81, 0.25);
+      height: 86px;
+      background: linear-gradient(180deg, rgba(245, 196, 81, 0.22), rgba(245, 196, 81, 0.04));
+      clip-path: polygon(0 0, 50% 96%, 100% 0);
+      border-bottom: 1.5px solid rgba(245, 196, 81, 0.35);
     }
     .anim-stamp {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
-      width: 50px;
-      height: 50px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fde68a 0%, #f5c451 55%, #b47b15 100%);
-      border: 2px solid #fff7d6;
+      background: radial-gradient(circle at 35% 35%, #fff6d6 0%, #f5c451 50%, #9e6b12 100%);
+      border: 2.5px solid #fff8df;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #090a0f;
+      font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 0.5px;
+      font-size: 16px;
+      letter-spacing: 1px;
       z-index: 5;
-      transform: translate(-50%, -50%) scale(2.6);
+      transform: translate(-50%, -50%) scale(3.2);
       opacity: 0;
-      box-shadow: 0 0 24px rgba(245, 196, 81, 0.7);
-      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      box-shadow: 0 0 36px rgba(245, 196, 81, 0.85), inset 0 2px 6px rgba(255,255,255,0.6);
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
     }
     .anim-stamp.stamped {
       transform: translate(-50%, -50%) scale(1);
       opacity: 1;
     }
-    .envelope-scene.to-machine .anim-envelope,
-    .envelope-scene.to-machine .anim-letter,
-    .envelope-scene.to-machine .anim-stamp {
-      transform: translateY(72px) scale(0.35);
+    .envelope-scene.to-machine {
+      transform: translateY(110px) scale(0.32);
       opacity: 0;
     }
     .anim-machine {
-      width: 240px;
-      background: linear-gradient(160deg, rgba(20, 26, 42, 0.96), rgba(6, 8, 14, 0.98));
-      border: 1.5px solid rgba(245, 196, 81, 0.45);
-      border-radius: 18px;
-      padding: 16px 14px;
+      width: 310px;
+      max-width: 92vw;
+      background: linear-gradient(165deg, rgba(22, 28, 46, 0.98), rgba(4, 6, 12, 0.99));
+      border: 2px solid rgba(245, 196, 81, 0.55);
+      border-radius: 22px;
+      padding: 22px 18px;
       text-align: center;
-      margin-top: -10px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.8), 0 0 26px rgba(245, 196, 81, 0.1);
+      margin-top: -120px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.95), 0 0 45px rgba(245, 196, 81, 0.15);
       opacity: 0;
-      transform: translateY(20px) scale(0.95);
-      transition: all 0.5s ease;
+      transform: translateY(40px) scale(0.9);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
     }
     .anim-machine.active { opacity: 1; transform: translateY(0) scale(1); }
     .machine-slot {
-      width: 72%;
-      height: 6px;
-      margin: 0 auto 12px;
-      background: #020408;
+      width: 74%;
+      height: 8px;
+      margin: 0 auto 16px;
+      background: #010205;
       border-radius: 99px;
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.95), 0 0 12px rgba(245, 196, 81, 0.25);
     }
     .machine-screen {
-      background: #03050a;
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      border-radius: 10px;
-      padding: 10px;
+      background: #020408;
+      border: 1.5px solid rgba(94, 234, 212, 0.45);
+      border-radius: 14px;
+      padding: 16px 10px;
       font-family: 'Cinzel', serif;
-      font-size: 16px;
+      font-size: 22px;
+      font-weight: 700;
       color: #5eead4;
-      letter-spacing: 1px;
-      box-shadow: inset 0 0 14px rgba(94, 234, 212, 0.12);
+      letter-spacing: 1.5px;
+      box-shadow: inset 0 0 22px rgba(94, 234, 212, 0.18), 0 0 18px rgba(94, 234, 212, 0.1);
     }
     .machine-sub {
-      font-size: 10px;
+      font-size: 11px;
       color: #94a3b8;
-      margin-top: 6px;
-      letter-spacing: 1px;
+      margin-top: 10px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
+    }
+    .cinematic-bar-wrap {
+      width: 240px;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      margin-top: 32px;
+      overflow: hidden;
+    }
+    .cinematic-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5c451, #5eead4);
+      transition: width 5.2s linear;
     }
 
     /* PREMIUM RECEIVER VAULT CARD */
@@ -697,25 +729,6 @@
       <button class="btn" id="createBtn">Lock HopeVault Forever • ₹99</button>
     </div>
 
-    <!-- 2.5. LOCKING ANIMATION VIEW -->
-    <div id="animView" class="hidden">
-      <div class="anim-stage">
-        <div class="anim-status" id="animStatus">Preparing your letter...</div>
-
-        <div class="envelope-scene" id="envScene">
-          <div class="anim-letter" id="animLetter"></div>
-          <div class="anim-envelope" id="animEnv"></div>
-          <div class="anim-stamp" id="animStamp">HV</div>
-        </div>
-
-        <div class="anim-machine" id="animMachine">
-          <div class="machine-slot"></div>
-          <div class="machine-screen" id="machineTimer">LOCKING...</div>
-          <div class="machine-sub" id="machineSub">HopeVault Time-Lock Engine</div>
-        </div>
-      </div>
-    </div>
-
     <!-- 3. SUCCESS PAGE -->
     <div id="successView" class="hidden">
       <span class="badge">Locked & Ready</span>
@@ -774,6 +787,27 @@
       </div>
 
       <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN CINEMATIC LOCKING OVERLAY -->
+  <div id="animView" class="cinematic-overlay hidden">
+    <div class="anim-status" id="animStatus">Preparing your letter...</div>
+
+    <div class="envelope-scene" id="envScene">
+      <div class="anim-letter" id="animLetter"></div>
+      <div class="anim-envelope" id="animEnv"></div>
+      <div class="anim-stamp" id="animStamp">HV</div>
+    </div>
+
+    <div class="anim-machine" id="animMachine">
+      <div class="machine-slot"></div>
+      <div class="machine-screen" id="machineTimer">LOCKING...</div>
+      <div class="machine-sub" id="machineSub">HopeVault Time-Lock Engine</div>
+    </div>
+
+    <div class="cinematic-bar-wrap">
+      <div class="cinematic-bar" id="cinematicBar"></div>
     </div>
   </div>
 
@@ -924,6 +958,66 @@
       runLockAnimation(unlockDate);
     };
 
+    // Realistic Procedural Sound Effects (Web Audio API)
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+
+        if (type === "paper") {
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 0.45, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.18));
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1400, now);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+          src.start(now);
+        }
+
+        if (type === "stamp") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+          gain.gain.setValueAtTime(0.55, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.26);
+        }
+
+        if (type === "vault") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(95, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.4);
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.46);
+        }
+
+        if (type === "lock") {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.6);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11); osc.stop(now + idx * 0.11 + 0.62);
+          });
+        }
+      } catch (e) {}
+    }
+
     function runLockAnimation(targetDateStr) {
       const animView = document.getElementById("animView");
       const status = document.getElementById("animStatus");
@@ -933,42 +1027,56 @@
       const machine = document.getElementById("animMachine");
       const machineTimer = document.getElementById("machineTimer");
       const machineSub = document.getElementById("machineSub");
+      const bar = document.getElementById("cinematicBar");
 
-      animView.classList.remove("hidden");
+      animView.classList.remove("hidden", "shake");
       letter.classList.remove("show", "slide-in");
       stamp.classList.remove("stamped");
       envScene.classList.remove("to-machine");
       machine.classList.remove("active");
+      bar.style.width = "0%";
+      machineTimer.innerText = "LOCKING...";
+      machineSub.innerText = "HopeVault Time-Lock Engine";
 
-      status.innerText = "1/4 • Placing your letter inside...";
-      setTimeout(() => { letter.classList.add("show"); }, 150);
-      setTimeout(() => { letter.classList.add("slide-in"); }, 550);
+      setTimeout(() => { bar.style.width = "100%"; }, 50);
+
+      status.innerText = "Placing your letter inside...";
+      setTimeout(() => { letter.classList.add("show"); }, 200);
+      setTimeout(() => {
+        letter.classList.add("slide-in");
+        playSound("paper");
+      }, 600);
 
       setTimeout(() => {
-        status.innerText = "2/4 • Applying HopeVault Gold Stamp...";
+        status.innerText = "Stamping HopeVault Gold Seal...";
         stamp.classList.add("stamped");
-      }, 1550);
+        playSound("stamp");
+        animView.classList.add("shake");
+        setTimeout(() => animView.classList.remove("shake"), 380);
+      }, 1750);
 
       setTimeout(() => {
-        status.innerText = "3/4 • Moving into Time-Lock Machine...";
+        status.innerText = "Entering Time-Lock Machine...";
         machine.classList.add("active");
         envScene.classList.add("to-machine");
-      }, 2450);
+        playSound("vault");
+      }, 2750);
 
       setTimeout(() => {
-        status.innerText = "4/4 • Time-Lock Activated!";
+        status.innerText = "Time-Lock Activated";
         const targetTime = new Date(targetDateStr + "T00:00:00+05:30").getTime();
         const diff = Math.max(0, targetTime - Date.now());
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
         machineTimer.innerText = `${days}D : ${pad(hrs)}H SET`;
         machineSub.innerText = `Unlocks ${targetDateStr} • 12:00 AM IST`;
-      }, 3350);
+        playSound("lock");
+      }, 3750);
 
       setTimeout(() => {
         animView.classList.add("hidden");
         document.getElementById("successView").classList.remove("hidden");
-      }, 4700);
+      }, 5300);
     }
 
     document.getElementById("previewBtn").onclick = () => {
