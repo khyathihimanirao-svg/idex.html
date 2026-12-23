@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Digital Time Capsule</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --card: #0f1117;
+      --border: #1e2433;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #0c2340 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, textarea {
+      width: 100%;
+      background: #07090e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 95px; }
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #07090e;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0;
+      font-size: 13px;
+    }
+    .price-box strong { color: var(--accent); font-size: 18px; }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #020617;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: #1e2433;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 22px 0;
+      text-align: center;
+    }
+    .time-box {
+      background: #07090e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 6px;
+    }
+    .time-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .time-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+    }
+    .link-box {
+      background: #07090e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+      margin: 14px 0;
+    }
+    .seal-card {
+      background: #07090e;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .seal-card .from-to { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .seal-card .meta { font-size: 12px; color: var(--muted); }
+    .hidden { display: none; }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. CREATE CAPSULE VIEW -->
+    <div id="createView">
+      <span class="badge">New Year 2027 Special</span>
+      <h1>Seal a 2027 Time Capsule</h1>
+      <p class="subtitle">
+        Write wishes or memories for someone special. It stays locked until <strong>Dec 31, 2027</strong> and opens automatically.
+      </p>
+
+      <div class="field">
+        <label>Your Name (Sender)</label>
+        <input type="text" id="sender" placeholder="e.g., Kruthik" />
+      </div>
+      <div class="field">
+        <label>Receiver Name</label>
+        <input type="text" id="receiver" placeholder="e.g., Best Friend / Sister" />
+      </div>
+      <div class="field">
+        <label>Secret Message & Memories</label>
+        <textarea id="message" placeholder="Write what you wish for them in 2027..."></textarea>
+      </div>
+
+      <div class="price-box">
+        <div>
+          <div style="font-weight:600;">Time-Lock Fee (1 Year)</div>
+          <div style="font-size:11px; color:#94a3b8;">Unlocks 31 Dec 2027, 12:00 AM</div>
+        </div>
+        <strong>₹49</strong>
+      </div>
+
+      <button class="btn" id="createBtn">Create & Preview Locked Link</button>
+      <div class="footer-note">Demo Mode — No payment or database connected yet</div>
+    </div>
+
+    <!-- 2. SUCCESS / SHARE VIEW -->
+    <div id="successView" class="hidden">
+      <span class="badge">Capsule Sealed (Demo)</span>
+      <h1>Your Capsule is Ready!</h1>
+      <p class="subtitle">
+        Share this link with <strong id="successReceiver"></strong>. They will see the live countdown until Dec 31, 2027.
+      </p>
+      <div class="link-box" id="shareLink"></div>
+      <button class="btn" id="previewBtn">Open Locked Capsule View</button>
+      <button class="btn btn-secondary" onclick="location.reload()">Create Another</button>
+    </div>
+
+    <!-- 3. LOCKED CAPSULE VIEW -->
+    <div id="capsuleView" class="hidden">
+      <div style="text-align:center;">
+        <span class="badge">Locked Until Dec 31, 2027</span>
+        <h1 id="capTitle">For —</h1>
+      </div>
+
+      <div class="seal-card">
+        <div class="from-to" id="capFrom">Sealed by —</div>
+        <div class="meta">Secret message is hidden until countdown ends</div>
+      </div>
+
+      <div class="countdown">
+        <div class="time-box"><div class="time-num" id="d">0</div><div class="time-lbl">DAYS</div></div>
+        <div class="time-box"><div class="time-num" id="h">0</div><div class="time-lbl">HRS</div></div>
+        <div class="time-box"><div class="time-num" id="m">0</div><div class="time-lbl">MIN</div></div>
+        <div class="time-box"><div class="time-num" id="s">0</div><div class="time-lbl">SEC</div></div>
+      </div>
+
+      <div id="unlockedBox" class="hidden" style="background:#07090e; border:1px solid #38bdf8; border-radius:12px; padding:14px; font-size:14px; white-space:pre-wrap; margin-bottom:14px;"></div>
+
+      <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+      <div class="footer-note">Unlocks automatically on Dec 31, 2027 (00:00 IST)</div>
+    </div>
+  </div>
+
+  <script>
+    const unlockDate = new Date("2027-12-31T00:00:00+05:30").getTime();
+    let currentId = null;
+
+    // Check if URL has ?id=
+    const params = new URLSearchParams(window.location.search);
+    const urlId = params.get("id");
+    if (urlId) {
+      showCapsule(urlId);
+    }
+
+    document.getElementById("createBtn").addEventListener("click", () => {
+      const sender = document.getElementById("sender").value.trim();
+      const receiver = document.getElementById("receiver").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!sender || !receiver || !message) {
+        alert("Please fill Sender Name, Receiver Name, and Message.");
+        return;
+      }
+
+      const id = "CAP" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const capsuleData = { sender, receiver, message, createdAt: Date.now() };
+      localStorage.setItem("capsule_" + id, JSON.stringify(capsuleData));
+      currentId = id;
+
+      const link = `${window.location.origin}${window.location.pathname}?id=${id}`;
+      document.getElementById("successReceiver").innerText = receiver;
+      document.getElementById("shareLink").innerText = link;
+
+      document.getElementById("createView").classList.add("hidden");
+      document.getElementById("successView").classList.remove("hidden");
+    });
+
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      if (currentId) showCapsule(currentId);
+    });
+
+    function showCapsule(id) {
+      const raw = localStorage.getItem("capsule_" + id);
+      if (!raw) {
+        alert("Capsule not found in this browser (Demo mode saves locally).");
+        return;
+      }
+      const data = JSON.parse(raw);
+
+      document.getElementById("createView").classList.add("hidden");
+      document.getElementById("successView").classList.add("hidden");
+      document.getElementById("capsuleView").classList.remove("hidden");
+
+      document.getElementById("capTitle").innerText = `For ${data.receiver}`;
+      document.getElementById("capFrom").innerText = `Sealed by ${data.sender}`;
+
+      function updateTimer() {
+        const diff = unlockDate - Date.now();
+        if (diff <= 0) {
+          document.getElementById("unlockedBox").classList.remove("hidden");
+          document.getElementById("unlockedBox").innerText = data.message;
+          document.getElementById("d").innerText = 0;
+          document.getElementById("h").innerText = 0;
+          document.getElementById("m").innerText = 0;
+          document.getElementById("s").innerText = 0;
+          return;
+        }
+        document.getElementById("d").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("h").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("m").innerText = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById("s").innerText = Math.floor((diff / 1000) % 60);
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    function goHome() {
+      window.location.href = window.location.pathname;
+    }
+  </script>
+</body>
+</html>
