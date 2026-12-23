@@ -35,7 +35,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 249, 246, 0.9);
+      background: rgba(250, 249, 246, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -53,7 +53,6 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
-      text-decoration: none;
       color: var(--ink);
     }
     .brand-mark {
@@ -68,7 +67,6 @@
     .brand-name {
       font-family: 'Instrument Serif', serif;
       font-size: 24px;
-      letter-spacing: 0.2px;
       line-height: 1;
     }
     .nav-links {
@@ -78,18 +76,13 @@
       font-size: 13px;
       font-weight: 500;
     }
-    .nav-link {
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.15s;
-      white-space: nowrap;
-    }
-    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link { color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .nav-link:hover { color: var(--ink); }
     .nav-btn {
       background: var(--ink);
       color: #fff;
       border: none;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 99px;
       font-size: 12.5px;
       font-weight: 600;
@@ -106,10 +99,7 @@
     }
 
     /* HERO */
-    .hero {
-      text-align: center;
-      padding: 36px 0 44px;
-    }
+    .hero { text-align: center; padding: 34px 0 40px; }
     .eyebrow {
       display: inline-block;
       font-size: 11px;
@@ -121,53 +111,36 @@
       border: 1px solid #ccfbf1;
       padding: 5px 12px;
       border-radius: 99px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 {
       font-family: 'Instrument Serif', serif;
-      font-size: clamp(38px, 8vw, 58px);
+      font-size: clamp(38px, 8vw, 56px);
       font-weight: 400;
       line-height: 1.08;
-      letter-spacing: -0.5px;
       margin-bottom: 16px;
     }
     .hero h1 em { font-style: italic; color: var(--accent); }
     .hero p {
       max-width: 480px;
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
       color: var(--muted);
       font-size: 15px;
-      line-height: 1.65;
     }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 24px;
-    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px 18px;
     }
-    .step-num {
-      font-family: 'Instrument Serif', serif;
-      font-size: 26px;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
+    .step-num { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--accent); margin-bottom: 6px; }
     .step-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-    .step-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .step-card p { font-size: 12.5px; color: var(--muted); }
 
-    /* PANEL / FORM */
+    /* PANELS & FORMS */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -175,25 +148,10 @@
       padding: 28px 24px;
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
     }
-    .panel h2 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 30px;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-    .panel .sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
+    .panel h2 { font-family: 'Instrument Serif', serif; font-size: 30px; font-weight: 400; margin-bottom: 6px; }
+    .panel .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
     .field { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
     input, textarea {
       width: 100%;
       background: #fafafa;
@@ -204,22 +162,14 @@
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
-    input:focus, textarea:focus {
-      border-color: var(--ink);
-      background: #fff;
-    }
-    textarea { resize: vertical; min-height: 92px; }
+    input:focus, textarea:focus { border-color: var(--ink); background: #fff; }
+    textarea { resize: vertical; min-height: 90px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 10px; }
 
     /* 4 Category Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
     .tab-btn {
       background: #f5f5f4;
       border: 1px solid transparent;
@@ -230,12 +180,8 @@
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s;
     }
-    .tab-btn.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--ink); color: #fff; }
 
     /* Occasion Chips */
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
@@ -249,12 +195,34 @@
       font-weight: 500;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Voice Note Recorder */
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fafafa;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
     }
+    .voice-btn {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .voice-btn.recording {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    .voice-status { font-size: 12px; color: var(--muted); }
 
     .notice {
       font-size: 12px;
@@ -263,7 +231,7 @@
       border: 1px solid #fde68a;
       border-radius: 11px;
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin: 12px 0;
     }
     .price-row {
       display: flex;
@@ -272,7 +240,7 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 14px 0;
-      margin: 16px 0;
+      margin: 14px 0;
       font-size: 13px;
     }
     .price-row strong { font-size: 20px; }
@@ -288,18 +256,32 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.92; }
     .btn-inline { width: auto; padding: 12px 24px; border-radius: 99px; }
-    .btn-outline {
-      background: #fff;
-      color: var(--ink);
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-wa { background: #16a34a; color: #fff; }
+
+    /* QR Box */
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #faf9f6;
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+      text-align: center;
     }
-    .btn-wa {
-      background: #16a34a;
-      color: #fff;
+    .qr-box img {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
     /* Profile / Vault List */
@@ -329,20 +311,16 @@
     }
     .vault-item-title { font-weight: 600; font-size: 15px; }
     .vault-item-meta { font-size: 12px; color: var(--muted); }
-    .pill {
+    .status-pill {
       font-size: 11px;
       font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
       padding: 3px 9px;
       border-radius: 99px;
       white-space: nowrap;
     }
-    .vault-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .status-locked { background: #fef3c7; color: #92400e; }
+    .status-opened { background: #dcfce7; color: #166534; }
+    .vault-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .mini-btn {
       padding: 7px 12px;
       font-size: 12px;
@@ -356,27 +334,27 @@
     .mini-btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
     .mini-btn.wa { background: #16a34a; color: #fff; border-color: #16a34a; }
 
-    /* Receiver Capsule View */
+    /* Receiver View */
     .vault-header-card {
       text-align: center;
       padding: 26px 18px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .vault-header-card h2 {
-      font-family: 'Instrument Serif', serif;
-      font-size: 34px;
-      font-weight: 400;
-      margin: 6px 0 4px;
+    .vault-header-card h2 { font-family: 'Instrument Serif', serif; font-size: 34px; font-weight: 400; margin: 6px 0 4px; }
+    .hint-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #faf9f6;
+      border: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: #374151;
+      font-style: italic;
     }
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 18px 0;
-    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
     .time-box {
       background: #faf9f6;
       border: 1px solid var(--border);
@@ -384,20 +362,10 @@
       padding: 14px 6px;
       text-align: center;
     }
-    .time-num {
-      font-family: 'Instrument Serif', serif;
-      font-size: 28px;
-      line-height: 1.1;
-    }
-    .time-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.8px;
-      margin-top: 4px;
-      text-transform: uppercase;
-    }
+    .time-num { font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.1; }
+    .time-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.8px; margin-top: 4px; text-transform: uppercase; }
 
-    /* Unlocked Memory Card with HopeVault Branding */
+    /* Unlocked Memory Card */
     .memory-layout {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -409,12 +377,7 @@
       padding: 16px;
     }
     .memory-layout.no-media { grid-template-columns: 1fr; }
-    .memory-card-visual {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
+    .memory-card-visual { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     .card-brand-top {
       display: flex;
       justify-content: space-between;
@@ -423,25 +386,9 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .card-brand-name {
-      font-family: 'Instrument Serif', serif;
-      font-size: 19px;
-      color: var(--ink);
-    }
-    .card-occasion-tag {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .unlocked-msg {
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: #1f2937;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .card-brand-name { font-family: 'Instrument Serif', serif; font-size: 19px; }
+    .card-occasion-tag { font-size: 10.5px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; }
+    .unlocked-msg { font-size: 14.5px; line-height: 1.7; color: #1f2937; white-space: pre-wrap; word-break: break-word; }
     .card-footer {
       margin-top: 14px;
       padding-top: 10px;
@@ -459,11 +406,7 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
     }
-    .memory-media-side {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .memory-media-side { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .memory-media-side img, .memory-media-side video {
       width: 100%;
       border-radius: 12px;
@@ -488,46 +431,23 @@
       word-break: break-all;
       margin: 12px 0;
     }
-    .info-section h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin: 18px 0 6px;
-    }
-    .info-section p, .info-section li {
-      font-size: 13.5px;
-      color: #374151;
-      line-height: 1.65;
-      margin-bottom: 6px;
-    }
+    .info-section h3 { font-size: 15px; font-weight: 600; margin: 18px 0 6px; }
+    .info-section p, .info-section li { font-size: 13.5px; color: #374151; line-height: 1.65; margin-bottom: 6px; }
     .info-section ul { padding-left: 18px; }
 
     /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #fff;
-      padding: 22px 20px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    footer { border-top: 1px solid var(--border); background: #fff; padding: 22px 20px; font-size: 12.5px; color: var(--muted); }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .footer-links span { cursor: pointer; }
     .footer-links span:hover { color: var(--ink); }
 
-    /* === CLEAN MINIMALIST LOCKING ANIMATION === */
+    /* === FIXED CLEAN LOCKING ANIMATION WITH TIME-LOCK MACHINE === */
     .hv-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(250, 249, 246, 0.96);
+      background: rgba(250, 249, 246, 0.97);
       backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
@@ -536,9 +456,7 @@
       padding: 24px;
     }
     .hv-overlay.hidden { display: none; }
-    .hv-overlay.shake {
-      animation: hvShake 0.32s cubic-bezier(.36,.07,.19,.97) both;
-    }
+    .hv-overlay.shake { animation: hvShake 0.34s cubic-bezier(.36,.07,.19,.97) both; }
     @keyframes hvShake {
       10%, 90% { transform: translate3d(-2px, 1px, 0); }
       20%, 80% { transform: translate3d(3px, -2px, 0); }
@@ -547,21 +465,33 @@
     }
     .anim-status {
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       text-align: center;
     }
-    .env-stage {
+    .anim-theater {
       position: relative;
-      width: 240px;
-      height: 170px;
+      width: 300px;
+      height: 230px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    /* Scene A: Envelope & Letter */
+    .env-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .env-stage.exit-to-machine {
+      transform: translateY(70px) scale(0.32);
+      opacity: 0;
     }
     .anim-letter {
       position: absolute;
@@ -571,36 +501,20 @@
       border: 1px solid #d6d3d1;
       border-radius: 8px;
       padding: 14px;
-      top: 0;
+      top: 10px;
       z-index: 2;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      transform: translateY(-56px);
+      transform: translateY(-40px);
       opacity: 0;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
-    .anim-letter::before {
-      content: "";
-      display: block;
-      width: 50%;
-      height: 5px;
-      background: var(--accent);
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .anim-letter::after {
-      content: "";
-      display: block;
-      width: 85%;
-      height: 4px;
-      background: #e5e7eb;
-      border-radius: 4px;
-      box-shadow: 0 12px 0 #e5e7eb, 0 24px 0 #f3f4f6;
-    }
+    .anim-letter::before { content: ""; display: block; width: 50%; height: 5px; background: var(--accent); border-radius: 4px; margin-bottom: 10px; }
+    .anim-letter::after { content: ""; display: block; width: 85%; height: 4px; background: #e5e7eb; border-radius: 4px; box-shadow: 0 12px 0 #e5e7eb, 0 24px 0 #f3f4f6; }
     .anim-letter.show { opacity: 1; }
-    .anim-letter.slide-in { transform: translateY(34px) scale(0.92); }
+    .anim-letter.slide-in { transform: translateY(46px) scale(0.92); }
     .anim-envelope {
       position: absolute;
-      bottom: 0;
+      bottom: 24px;
       width: 224px;
       height: 132px;
       background: #111111;
@@ -614,15 +528,15 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 72px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
       clip-path: polygon(0 0, 50% 96%, 100% 0);
     }
     .anim-stamp {
       position: absolute;
-      top: 52%;
+      top: 56%;
       left: 50%;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fef08a 0%, #d97706 100%);
       border: 2px solid #fffbeb;
@@ -639,50 +553,68 @@
       box-shadow: 0 8px 24px rgba(217, 119, 6, 0.45);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
     }
-    .anim-stamp.stamped {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
-    }
-    .env-stage.to-machine {
-      transform: translateY(80px) scale(0.35);
-      opacity: 0;
-    }
-    .anim-timer-card {
-      width: 280px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 16px;
+    .anim-stamp.stamped { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+    /* Scene B: Proper Time-Lock Machine */
+    .machine-stage {
+      position: absolute;
+      width: 270px;
+      background: #111111;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
       text-align: center;
-      margin-top: -110px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.26);
       opacity: 0;
-      transform: translateY(24px) scale(0.94);
-      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 4;
+      transform: translateY(30px) scale(0.92);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
-    .anim-timer-card.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    .machine-stage.active { opacity: 1; transform: translateY(0) scale(1); }
+    .machine-brand { font-family: 'Instrument Serif', serif; color: #fff; font-size: 18px; margin-bottom: 10px; }
+    .machine-slot {
+      width: 72%;
+      height: 8px;
+      margin: 0 auto 14px;
+      background: #000;
+      border-radius: 99px;
+      border: 1px solid #374151;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.9);
     }
-    .anim-timer-val {
+    .machine-screen {
+      background: #042f2e;
+      border: 1px solid #0f766e;
+      border-radius: 12px;
+      padding: 14px 10px;
       font-family: 'Instrument Serif', serif;
-      font-size: 32px;
-      color: var(--ink);
-      line-height: 1.1;
+      font-size: 28px;
+      color: #5eead4;
+      letter-spacing: 0.8px;
     }
-    .anim-timer-sub {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-top: 6px;
+    .machine-sub {
+      font-size: 10.5px;
+      color: #9ca3af;
+      margin-top: 8px;
       letter-spacing: 0.8px;
       text-transform: uppercase;
     }
+    .machine-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .m-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #374151;
+    }
+    .m-dot.on { background: #5eead4; box-shadow: 0 0 8px #5eead4; }
 
     .hidden { display: none; }
     @media (max-width: 600px) {
       .steps-grid { grid-template-columns: 1fr; }
+      .row-3 { grid-template-columns: 1fr 1fr; }
       .nav-links .hide-sm { display: none; }
       .memory-layout { grid-template-columns: 1fr; }
     }
@@ -720,7 +652,7 @@
       <div class="hero">
         <span class="eyebrow">Digital Time Capsule</span>
         <h1>Lock today.<br/>Open <em>someday.</em></h1>
-        <p>Write a heartfelt message, add photos or videos, and pick a future date—a birthday, anniversary, or New Year 2027. It stays locked until the exact moment arrives.</p>
+        <p>Write a message, add photos, videos, or a voice note, and choose the exact future date and time. It stays locked until the moment arrives.</p>
         <div class="hero-actions">
           <button class="btn btn-inline" onclick="startCreate()">Create a HopeVault • ₹99</button>
           <button class="btn btn-inline btn-outline" onclick="openProfile()">View My Vaults</button>
@@ -731,17 +663,17 @@
         <div class="step-card">
           <div class="step-num">01</div>
           <h3>Choose Who & When</h3>
-          <p>Partner, Friends/Family, Parents, or Other. Pick a birthday, anniversary, or New Year 2027.</p>
+          <p>Partner, Friends/Family, Parents, or Other. Pick a birthday, anniversary, or exact custom time.</p>
         </div>
         <div class="step-card">
           <div class="step-num">02</div>
-          <h3>Lock With a PIN</h3>
-          <p>Add your message, photos, and a 4-digit Receiver PIN. Once locked, it cannot be edited.</p>
+          <h3>Add Voice & Hint</h3>
+          <p>Record a personal voice note, write a teaser hint, and lock it with a 4-digit Receiver PIN.</p>
         </div>
         <div class="step-card">
           <div class="step-num">03</div>
-          <h3>Share & Open Later</h3>
-          <p>Send the link on WhatsApp. They see a live countdown and unlock the branded card on the day.</p>
+          <h3>Share Link or QR</h3>
+          <p>Send on WhatsApp or print the QR code on a gift card. Track when they unlock it.</p>
         </div>
       </div>
     </section>
@@ -750,7 +682,7 @@
     <section id="loginView" class="hidden">
       <div class="panel">
         <h2>Sign in to HopeVault</h2>
-        <p class="sub">Enter your details so you can track and share every HopeVault you create.</p>
+        <p class="sub">Enter your details to track every HopeVault you create and see when it gets opened.</p>
         <div class="field">
           <label>Your Name</label>
           <input type="text" id="userName" placeholder="e.g., Kruthik" />
@@ -771,7 +703,7 @@
     <section id="createView" class="hidden">
       <div class="panel">
         <h2>Create a HopeVault</h2>
-        <p class="sub">Fill the details carefully. Once locked, messages cannot be edited or deleted.</p>
+        <p class="sub">Check every detail carefully. Once locked, messages cannot be edited or deleted.</p>
 
         <label>Who is this for?</label>
         <div class="tabs">
@@ -784,25 +716,45 @@
         <label>Occasion</label>
         <div class="chips" id="occasionChips"></div>
 
-        <div class="row">
+        <div class="row-3">
           <div class="field">
             <label>Receiver Name</label>
-            <input type="text" id="receiver" placeholder="Receiver's name" />
+            <input type="text" id="receiver" placeholder="Name" />
           </div>
           <div class="field">
             <label>Unlock Date</label>
             <input type="date" id="unlockDate" value="2027-01-01" />
           </div>
+          <div class="field">
+            <label>Unlock Time (IST)</label>
+            <input type="time" id="unlockTime" value="00:00" />
+          </div>
         </div>
 
-        <div class="field">
-          <label>4-Digit Receiver Unlock PIN (Share with receiver)</label>
-          <input type="password" id="receiverPin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027" />
+        <div class="row">
+          <div class="field">
+            <label>4-Digit Receiver PIN</label>
+            <input type="password" id="receiverPin" maxlength="4" inputmode="numeric" placeholder="e.g., 2027" />
+          </div>
+          <div class="field">
+            <label>Teaser Hint (Optional)</label>
+            <input type="text" id="hint" placeholder="e.g., Remember our first trip?" />
+          </div>
         </div>
 
         <div class="field">
           <label>Message & Memories</label>
           <textarea id="message" placeholder="Write your wish or memory..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Voice Note (Optional — Record or Upload Audio)</label>
+          <div class="voice-box">
+            <button type="button" class="voice-btn" id="recordBtn">● Record Voice Note</button>
+            <input type="file" id="audioFileInput" accept="audio/*" style="width:auto; padding:6px; font-size:12px;" />
+            <span class="voice-status" id="voiceStatus">No voice note added</span>
+          </div>
+          <audio id="voicePreview" controls class="hidden" style="width:100%; margin-top:8px;"></audio>
         </div>
 
         <div class="field">
@@ -824,17 +776,25 @@
       </div>
     </section>
 
-    <!-- 4. SUCCESS PAGE -->
+    <!-- 4. SUCCESS PAGE + QR CODE -->
     <section id="successView" class="hidden">
       <div class="panel">
         <span class="eyebrow">Locked Successfully</span>
         <h2>Your HopeVault is ready</h2>
-        <p class="sub">Share the link and 4-digit PIN with <strong id="successReceiver"></strong>. It opens on <strong id="successDate"></strong>.</p>
+        <p class="sub">Share the link, QR code, and 4-digit PIN with <strong id="successReceiver"></strong>. It opens on <strong id="successDate"></strong>.</p>
         <div class="link-box" id="shareLink"></div>
+
         <div class="stats-bar">
           <span>Receiver Unlock PIN</span>
           <strong id="showReceiverPin" style="font-size:18px; letter-spacing:4px;"></strong>
         </div>
+
+        <div class="qr-box">
+          <img id="qrImage" src="" alt="HopeVault QR Code" />
+          <span style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Print or stick this QR code on a gift card</span>
+          <button class="mini-btn dark" id="downloadQrBtn">⬇ Download QR Code</button>
+        </div>
+
         <button class="btn btn-wa" id="shareWaBtn" style="margin-bottom:8px;">Share on WhatsApp</button>
         <button class="btn" id="previewBtn" style="margin-bottom:8px;">Preview Receiver Screen</button>
         <button class="btn btn-outline" onclick="openProfile()">Go to My Vaults</button>
@@ -870,6 +830,7 @@
         <h2 id="capTitle">For —</h2>
         <p style="font-size:13px; color:var(--muted);" id="capMeta">Locked by —</p>
         <p style="font-size:12px; color:var(--accent); margin-top:8px; font-weight:600;" id="capDateText">Opens on —</p>
+        <div id="capHintBox" class="hint-banner hidden"></div>
       </div>
 
       <div id="timerSection" class="countdown">
@@ -895,6 +856,7 @@
               <span class="card-occasion-tag" id="cardOccasion">Memory</span>
             </div>
             <div id="unlockedMsg" class="unlocked-msg"></div>
+            <audio id="unlockedAudio" controls class="hidden" style="width:100%; margin-top:12px;"></audio>
             <div class="card-footer">
               <span id="cardFrom">—</span>
               <span id="cardDate">—</span>
@@ -913,13 +875,13 @@
     <section id="aboutView" class="hidden">
       <div class="panel info-section">
         <h2>About HopeVault</h2>
-        <p class="sub">Why we built a quiet space for future messages.</p>
-        <p>HopeVault is a simple digital time capsule built for moments that deserve to wait. Whether it is a birthday wish for your partner, a note for your best friend, or a New Year 2027 letter to your parents, HopeVault locks your words and memories until the exact day arrives.</p>
-        <h3>What makes it different</h3>
+        <p class="sub">A quiet digital space for messages that deserve to wait.</p>
+        <p>HopeVault locks your words, voice notes, photos, and videos until the exact future date and time arrives.</p>
+        <h3>What makes it special</h3>
         <ul>
-          <li><strong>One-Time Lock:</strong> Once locked, messages cannot be edited—keeping the original feeling intact.</li>
-          <li><strong>Private PIN Access:</strong> Only the receiver with the 4-digit PIN can unlock the message on the chosen date.</li>
-          <li><strong>Keepsake Card:</strong> Unlocked memories appear as a clean HopeVault card ready to download as a PNG image.</li>
+          <li><strong>One-Time Lock:</strong> Once locked, messages cannot be edited—preserving the genuine moment.</li>
+          <li><strong>Voice Notes & Hints:</strong> Add personal voice messages and a teaser hint before unlock day.</li>
+          <li><strong>Keepsake Card & QR:</strong> Share digitally on WhatsApp or print the QR code on a gift card.</li>
         </ul>
       </div>
     </section>
@@ -928,13 +890,12 @@
     <section id="contactView" class="hidden">
       <div class="panel info-section">
         <h2>Contact Us</h2>
-        <p class="sub">Questions about a locked HopeVault, payments, or support? Reach out anytime.</p>
+        <p class="sub">Questions about a locked HopeVault or support? Reach out anytime.</p>
         <div class="stats-bar" style="flex-direction:column; align-items:flex-start; gap:6px;">
           <div><strong>Support Email:</strong> support@hopevault.in</div>
           <div><strong>Response Time:</strong> Within 24 hours</div>
           <div><strong>Service Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</div>
         </div>
-        <p>When contacting us, please include your <strong>HopeVault ID</strong> (e.g., HV123ABC) and the mobile number or email used when creating the capsule.</p>
       </div>
     </section>
 
@@ -944,13 +905,11 @@
         <h2>Terms & Conditions</h2>
         <p class="sub">Last updated: December 2026</p>
         <h3>1. One-Time Lock Policy</h3>
-        <p>Every HopeVault created is permanently locked once submitted. Senders cannot edit or delete content after locking. Please verify the receiver name, unlock date, PIN, and message before confirming.</p>
+        <p>Every HopeVault is permanently locked once submitted. Senders cannot edit or delete content after locking.</p>
         <h3>2. Pricing & Refunds</h3>
-        <p>Each HopeVault carries a one-time fee of <strong>₹99</strong>. Because locked vaults cannot be edited or canceled once created, fees are non-refundable except in cases of verified duplicate payment or technical failure.</p>
-        <h3>3. Acceptable Content</h3>
-        <p>Users agree not to upload illegal, abusive, or harmful content. HopeVault reserves the right to remove capsules that violate applicable laws.</p>
-        <h3>4. Privacy & Data</h3>
-        <p>Messages and media are intended strictly for the designated receiver with the 4-digit PIN. Do not share sensitive passwords, financial details, or government IDs inside a capsule.</p>
+        <p>Each HopeVault carries a one-time fee of <strong>₹99</strong>. Fees are non-refundable except for verified duplicate payments or technical failure.</p>
+        <h3>3. Privacy & Acceptable Content</h3>
+        <p>Do not upload illegal content, passwords, or financial details. Content is intended solely for the designated receiver with the 4-digit PIN.</p>
       </div>
     </section>
 
@@ -968,17 +927,28 @@
     </div>
   </footer>
 
-  <!-- CLEAN MINIMALIST LOCKING ANIMATION OVERLAY -->
+  <!-- FIXED FULL-SCREEN ANIMATION WITH TIME-LOCK MACHINE -->
   <div id="animOverlay" class="hv-overlay hidden">
     <div class="anim-status" id="animStatus">Preparing your letter...</div>
-    <div class="env-stage" id="envStage">
-      <div class="anim-letter" id="animLetter"></div>
-      <div class="anim-envelope"></div>
-      <div class="anim-stamp" id="animStamp">H</div>
-    </div>
-    <div class="anim-timer-card" id="animTimerCard">
-      <div class="anim-timer-val" id="animTimerVal">Locking...</div>
-      <div class="anim-timer-sub" id="animTimerSub">HopeVault Time-Lock</div>
+    <div class="anim-theater">
+      <!-- Stage 1: Envelope & Stamp -->
+      <div class="env-stage" id="envStage">
+        <div class="anim-letter" id="animLetter"></div>
+        <div class="anim-envelope"></div>
+        <div class="anim-stamp" id="animStamp">H</div>
+      </div>
+      <!-- Stage 2: Time-Lock Machine -->
+      <div class="machine-stage" id="machineStage">
+        <div class="machine-brand">HopeVault</div>
+        <div class="machine-slot"></div>
+        <div class="machine-screen" id="machineScreen">LOCKING...</div>
+        <div class="machine-sub" id="machineSub">Time-Lock Engine</div>
+        <div class="machine-btns">
+          <span class="m-dot" id="md1"></span>
+          <span class="m-dot" id="md2"></span>
+          <span class="m-dot" id="md3"></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -994,6 +964,9 @@
     let selectedCat = "Partner";
     let selectedOccasion = "Birthday";
     let uploadedMedia = [];
+    let recordedAudioUrl = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
     let currentId = null;
 
     function pad(n) { return String(n).padStart(2, "0"); }
@@ -1031,20 +1004,22 @@
       } else {
         listEl.innerHTML = mine.map(v => {
           const link = `${window.location.origin}${window.location.pathname}?id=${v.id}`;
-          const waText = encodeURIComponent(`I locked a ${v.occasion} HopeVault for you (${v.receiver}). It opens on ${v.unlockDate}.\n\nLink: ${link}\nPIN: ${v.receiverPin}`);
+          const waText = encodeURIComponent(`I locked a ${v.occasion} HopeVault for you (${v.receiver}). It opens on ${v.unlockDate} at ${v.unlockTime || "00:00"} IST.\n\nLink: ${link}\nPIN: ${v.receiverPin}`);
+          const statusClass = v.opened ? "status-opened" : "status-locked";
+          const statusText = v.opened ? "Opened by Receiver" : "Locked";
           return `
             <div class="vault-item">
               <div class="vault-item-top">
                 <div>
                   <div class="vault-item-title">For ${v.receiver}</div>
-                  <div class="vault-item-meta">${v.category} • ${v.occasion} • Opens ${v.unlockDate} • PIN: <strong>${v.receiverPin}</strong></div>
+                  <div class="vault-item-meta">${v.category} • ${v.occasion} • ${v.unlockDate} ${v.unlockTime || "00:00"} IST • PIN: <strong>${v.receiverPin}</strong></div>
                 </div>
-                <span class="pill">${v.id}</span>
+                <span class="status-pill ${statusClass}">${statusText}</span>
               </div>
               <div class="vault-actions">
                 <button class="mini-btn dark" onclick="showCapsule('${v.id}')">Open</button>
                 <button class="mini-btn" onclick="copyText('${link}')">Copy Link</button>
-                <a class="mini-btn wa" style="text-decoration:none;" href="https://wa.me/?text=${waText}" target="_blank">Share on WhatsApp</a>
+                <a class="mini-btn wa" style="text-decoration:none;" href="https://wa.me/?text=${waText}" target="_blank">WhatsApp</a>
               </div>
             </div>
           `;
@@ -1069,7 +1044,10 @@
           chip.classList.add("active");
           selectedOccasion = occ;
           updateLabel();
-          if (occ === "New Year 2027") document.getElementById("unlockDate").value = "2027-01-01";
+          if (occ === "New Year 2027") {
+            document.getElementById("unlockDate").value = "2027-01-01";
+            document.getElementById("unlockTime").value = "00:00";
+          }
         };
         wrap.appendChild(chip);
       });
@@ -1088,6 +1066,49 @@
         selectedCat = btn.dataset.cat;
         renderOccasions();
       };
+    });
+
+    // Voice Note Recording
+    const recordBtn = document.getElementById("recordBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const voicePreview = document.getElementById("voicePreview");
+
+    recordBtn.onclick = async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        recordBtn.classList.remove("recording");
+        recordBtn.innerText = "● Record Again";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          recordedAudioUrl = URL.createObjectURL(blob);
+          voicePreview.src = recordedAudioUrl;
+          voicePreview.classList.remove("hidden");
+          voiceStatus.innerText = "Voice note recorded ✓";
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        recordBtn.classList.add("recording");
+        recordBtn.innerText = "■ Stop Recording";
+        voiceStatus.innerText = "Recording...";
+      } catch (err) {
+        alert("Microphone permission needed to record a voice note.");
+      }
+    };
+
+    document.getElementById("audioFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      recordedAudioUrl = URL.createObjectURL(file);
+      voicePreview.src = recordedAudioUrl;
+      voicePreview.classList.remove("hidden");
+      voiceStatus.innerText = `Audio ready: ${file.name}`;
     });
 
     document.getElementById("mediaInput").addEventListener("change", (e) => {
@@ -1125,7 +1146,9 @@
 
       const receiver = document.getElementById("receiver").value.trim();
       const unlockDate = document.getElementById("unlockDate").value;
+      const unlockTime = document.getElementById("unlockTime").value || "00:00";
       const receiverPin = document.getElementById("receiverPin").value.trim();
+      const hint = document.getElementById("hint").value.trim();
       const message = document.getElementById("message").value.trim();
 
       if (!receiver || !unlockDate || !message) { alert("Please fill Receiver Name, Date, and Message."); return; }
@@ -1141,8 +1164,11 @@
         category: selectedCat,
         occasion: selectedOccasion,
         unlockDate,
+        unlockTime,
         receiverPin,
-        message
+        hint,
+        message,
+        opened: false
       };
 
       localStorage.setItem("capsule_" + id, JSON.stringify(data));
@@ -1150,20 +1176,31 @@
       all.unshift(data);
       localStorage.setItem("hv_vaults_list", JSON.stringify(all));
       window._tempMedia = uploadedMedia;
+      window._tempAudio = recordedAudioUrl;
       currentId = id;
 
       const link = `${window.location.origin}${window.location.pathname}?id=${id}`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(link)}`;
       document.getElementById("successReceiver").innerText = receiver;
-      document.getElementById("successDate").innerText = unlockDate;
+      document.getElementById("successDate").innerText = `${unlockDate} at ${unlockTime} IST`;
       document.getElementById("shareLink").innerText = link;
       document.getElementById("showReceiverPin").innerText = receiverPin;
+      document.getElementById("qrImage").src = qrUrl;
+
+      document.getElementById("downloadQrBtn").onclick = () => {
+        const a = document.createElement("a");
+        a.href = qrUrl;
+        a.target = "_blank";
+        a.download = `HopeVault-QR-${receiver}.png`;
+        a.click();
+      };
 
       document.getElementById("shareWaBtn").onclick = () => {
-        const msg = encodeURIComponent(`I locked a ${selectedOccasion} HopeVault for you (${receiver}). It opens on ${unlockDate}.\n\nLink: ${link}\nPIN: ${receiverPin}`);
+        const msg = encodeURIComponent(`I locked a ${selectedOccasion} HopeVault for you (${receiver}). It opens on ${unlockDate} at ${unlockTime} IST.\n\nLink: ${link}\nPIN: ${receiverPin}`);
         window.open(`https://wa.me/?text=${msg}`, "_blank");
       };
 
-      runLockAnimation(unlockDate);
+      runLockAnimation(unlockDate, unlockTime);
     };
 
     function playSound(type) {
@@ -1185,6 +1222,12 @@
           g.gain.setValueAtTime(0.45, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
           o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.25);
         }
+        if (type === "vault") {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(95, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+          g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.44);
+        }
         if (type === "lock") {
           [523.25, 659.25, 783.99].forEach((freq, i) => {
             const o = ctx.createOscillator(), g = ctx.createGain();
@@ -1196,75 +1239,118 @@
       } catch (e) {}
     }
 
-    function runLockAnimation(targetDateStr) {
+    function runLockAnimation(targetDateStr, targetTimeStr) {
       const overlay = document.getElementById("animOverlay");
       const status = document.getElementById("animStatus");
       const letter = document.getElementById("animLetter");
       const stamp = document.getElementById("animStamp");
-      const stage = document.getElementById("envStage");
-      const card = document.getElementById("animTimerCard");
-      const val = document.getElementById("animTimerVal");
-      const sub = document.getElementById("animTimerSub");
+      const envStage = document.getElementById("envStage");
+      const machineStage = document.getElementById("machineStage");
+      const machineScreen = document.getElementById("machineScreen");
+      const machineSub = document.getElementById("machineSub");
+      const md1 = document.getElementById("md1");
+      const md2 = document.getElementById("md2");
+      const md3 = document.getElementById("md3");
 
+      // Reset everything cleanly
       overlay.classList.remove("hidden", "shake");
       letter.classList.remove("show", "slide-in");
       stamp.classList.remove("stamped");
-      stage.classList.remove("to-machine");
-      card.classList.remove("active");
-      val.innerText = "Locking...";
-      sub.innerText = "HopeVault Time-Lock";
+      envStage.classList.remove("exit-to-machine");
+      machineStage.classList.remove("active");
+      md1.classList.remove("on"); md2.classList.remove("on"); md3.classList.remove("on");
+      machineScreen.innerText = "LOCKING...";
+      machineSub.innerText = "Time-Lock Engine";
 
-      status.innerText = "1/3 • Placing letter inside...";
+      // Step 1: Letter slides into envelope
+      status.innerText = "1/4 • Placing letter inside envelope...";
       setTimeout(() => letter.classList.add("show"), 180);
       setTimeout(() => { letter.classList.add("slide-in"); playSound("paper"); }, 550);
 
+      // Step 2: Gold Stamp drops + Shake
       setTimeout(() => {
-        status.innerText = "2/3 • Stamping HopeVault Seal...";
+        status.innerText = "2/4 • Applying HopeVault Gold Stamp...";
         stamp.classList.add("stamped");
         playSound("stamp");
         overlay.classList.add("shake");
-        setTimeout(() => overlay.classList.remove("shake"), 340);
+        setTimeout(() => overlay.classList.remove("shake"), 350);
       }, 1550);
 
+      // Step 3: Envelope enters Time-Lock Machine
       setTimeout(() => {
-        status.innerText = "3/3 • Time-Lock Activated";
-        stage.classList.add("to-machine");
-        card.classList.add("active");
-        const targetTime = new Date(targetDateStr + "T00:00:00+05:30").getTime();
-        const diff = Math.max(0, targetTime - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        val.innerText = `${days}D : ${pad(hrs)}H`;
-        sub.innerText = `Unlocks ${targetDateStr} • 12:00 AM IST`;
-        playSound("lock");
+        status.innerText = "3/4 • Moving into Time-Lock Machine...";
+        envStage.classList.add("exit-to-machine");
+        machineStage.classList.add("active");
+        playSound("vault");
+        setTimeout(() => md1.classList.add("on"), 200);
+        setTimeout(() => md2.classList.add("on"), 450);
       }, 2450);
 
+      // Step 4: Machine sets exact Date & Time
+      setTimeout(() => {
+        status.innerText = "4/4 • Time-Lock Activated!";
+        md3.classList.add("on");
+        const targetTs = new Date(`${targetDateStr}T${targetTimeStr}:00+05:30`).getTime();
+        const diff = Math.max(0, targetTs - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        machineScreen.innerText = `${days}D : ${pad(hrs)}H : ${pad(mins)}M`;
+        machineSub.innerText = `Unlocks ${targetDateStr} • ${targetTimeStr} IST`;
+        playSound("lock");
+      }, 3350);
+
+      // Step 5: Open Success Page with Link & QR Code
       setTimeout(() => {
         overlay.classList.add("hidden");
         nav("successView");
-      }, 4100);
+      }, 4900);
     }
 
     document.getElementById("previewBtn").onclick = () => {
       if (currentId) showCapsule(currentId);
     };
 
+    function markOpened(id) {
+      const raw = localStorage.getItem("capsule_" + id);
+      if (raw) {
+        const d = JSON.parse(raw);
+        d.opened = true;
+        localStorage.setItem("capsule_" + id, JSON.stringify(d));
+      }
+      const all = JSON.parse(localStorage.getItem("hv_vaults_list") || "[]");
+      const idx = all.findIndex(v => v.id === id);
+      if (idx !== -1) {
+        all[idx].opened = true;
+        localStorage.setItem("hv_vaults_list", JSON.stringify(all));
+      }
+    }
+
     function showCapsule(id) {
       const raw = localStorage.getItem("capsule_" + id);
       if (!raw) { alert("HopeVault not found in this browser (Demo mode)."); return; }
       const data = JSON.parse(raw);
+      const uTime = data.unlockTime || "00:00";
 
       document.getElementById("capBadge").innerText = `${data.category} • ${data.occasion}`;
       document.getElementById("capTitle").innerText = `For ${data.receiver}`;
       document.getElementById("capMeta").innerText = `Locked by ${data.sender}`;
-      document.getElementById("capDateText").innerText = `Opens on ${data.unlockDate} • 12:00 AM IST`;
+      document.getElementById("capDateText").innerText = `Opens on ${data.unlockDate} • ${uTime} IST`;
+
+      const hintBox = document.getElementById("capHintBox");
+      if (data.hint) {
+        hintBox.innerText = `A little hint from ${data.sender}: "${data.hint}"`;
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.classList.add("hidden");
+      }
 
       document.getElementById("timerSection").classList.remove("hidden");
       document.getElementById("pinUnlockBox").classList.add("hidden");
       document.getElementById("unlockedBox").classList.add("hidden");
       document.getElementById("enterPin").value = "";
 
-      const targetTime = new Date(data.unlockDate + "T00:00:00+05:30").getTime();
+      const targetTime = new Date(`${data.unlockDate}T${uTime}:00+05:30`).getTime();
 
       function updateTimer() {
         const diff = targetTime - Date.now();
@@ -1285,13 +1371,22 @@
       document.getElementById("unlockBtn").onclick = () => {
         const entered = document.getElementById("enterPin").value.trim();
         if (entered === data.receiverPin) {
+          markOpened(id);
           document.getElementById("pinUnlockBox").classList.add("hidden");
           document.getElementById("unlockedBox").classList.remove("hidden");
 
           document.getElementById("cardOccasion").innerText = `${data.category} • ${data.occasion}`;
           document.getElementById("unlockedMsg").innerText = data.message;
           document.getElementById("cardFrom").innerText = `From: ${data.sender}`;
-          document.getElementById("cardDate").innerText = data.unlockDate;
+          document.getElementById("cardDate").innerText = `${data.unlockDate} ${uTime}`;
+
+          const audioEl = document.getElementById("unlockedAudio");
+          if (window._tempAudio) {
+            audioEl.src = window._tempAudio;
+            audioEl.classList.remove("hidden");
+          } else {
+            audioEl.classList.add("hidden");
+          }
 
           const layout = document.getElementById("captureArea");
           const mWrap = document.getElementById("unlockedMedia");
