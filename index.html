@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WishVault — Seal Memories for the Future</title>
+  <title>HopeVault — Seal Today. Open Someday.</title>
   <style>
     :root {
-      --bg: #03050a;
-      --card: rgba(15, 20, 32, 0.85);
-      --border: rgba(56, 189, 248, 0.18);
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.35);
-      --accent-dark: #0284c7;
+      --bg: #040508;
+      --card: rgba(13, 16, 26, 0.82);
+      --border: rgba(212, 175, 55, 0.24);
+      --gold: #f5c451;
+      --gold-dark: #d99b26;
+      --gold-glow: rgba(245, 196, 81, 0.28);
+      --sky: #38bdf8;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(2, 132, 199, 0.18), transparent 45%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(245, 196, 81, 0.16) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -33,46 +36,48 @@
       width: 100%;
       max-width: 480px;
       background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.06);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       position: relative;
       overflow: hidden;
     }
     .container::before {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0; left: 10%; right: 10%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold), var(--sky), transparent);
     }
 
-    /* Brand Header */
+    /* Brand Logo Header */
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(2,132,199,0.1));
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(245, 196, 81, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px var(--accent-glow);
+      box-shadow: 0 0 22px var(--gold-glow);
     }
     .brand-name {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, #38bdf8);
+      letter-spacing: 0.4px;
+      background: linear-gradient(95deg, #ffffff 20%, #f5c451 65%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -81,18 +86,20 @@
       color: var(--muted);
       display: block;
       margin-top: -2px;
+      letter-spacing: 0.3px;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(245, 196, 81, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.32);
       padding: 4px 12px;
       border-radius: 99px;
       font-size: 11px;
       font-weight: 600;
       margin-bottom: 12px;
+      letter-spacing: 0.3px;
     }
     h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: -0.2px; }
     .subtitle { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
@@ -100,8 +107,8 @@
     label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 500; }
     input, textarea {
       width: 100%;
-      background: rgba(5, 8, 15, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(4, 6, 12, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 12px;
       padding: 11px 13px;
       color: var(--text);
@@ -110,8 +117,8 @@
       transition: all 0.2s;
     }
     input:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.14);
     }
     textarea { resize: vertical; min-height: 82px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -124,8 +131,8 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      background: rgba(5, 8, 15, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(4, 6, 12, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       color: var(--muted);
       border-radius: 12px;
       padding: 10px 4px;
@@ -136,10 +143,10 @@
       transition: all 0.2s;
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(2,132,199,0.12));
-      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(217, 155, 38, 0.08));
+      border-color: var(--gold);
       color: #fff;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 16px rgba(245, 196, 81, 0.18);
     }
 
     /* Occasion Chips */
@@ -150,8 +157,8 @@
       margin-bottom: 14px;
     }
     .chip {
-      background: rgba(5, 8, 15, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(4, 6, 12, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       color: #cbd5e1;
       padding: 7px 13px;
       border-radius: 99px;
@@ -160,54 +167,54 @@
       transition: all 0.2s;
     }
     .chip.active {
-      background: var(--accent);
-      color: #020617;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090a0f;
+      border-color: var(--gold);
       font-weight: 700;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 14px rgba(245, 196, 81, 0.35);
     }
 
     .lock-warning {
       font-size: 11.5px;
-      color: #fbbf24;
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      border-radius: 10px;
-      padding: 9px 12px;
+      color: #fde68a;
+      background: rgba(245, 196, 81, 0.07);
+      border: 1px solid rgba(245, 196, 81, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .price-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(5, 8, 15, 0.85);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.08), rgba(4, 6, 12, 0.9));
+      border: 1px solid rgba(245, 196, 81, 0.35);
       border-radius: 14px;
-      padding: 12px 15px;
+      padding: 13px 16px;
       margin: 14px 0;
       font-size: 12px;
     }
-    .price-box strong { color: var(--accent); font-size: 18px; }
+    .price-box strong { color: var(--gold); font-size: 20px; letter-spacing: 0.3px; }
 
     .btn {
       width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #020617;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #07080c;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 10px 25px rgba(217, 155, 38, 0.32);
       transition: transform 0.15s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-secondary {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.75);
       color: var(--text);
       margin-top: 8px;
       box-shadow: none;
@@ -224,7 +231,7 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .logout-link { color: var(--accent); cursor: pointer; font-weight: 600; }
+    .logout-link { color: var(--gold); cursor: pointer; font-weight: 600; }
 
     .countdown {
       display: grid;
@@ -234,13 +241,13 @@
       text-align: center;
     }
     .time-box {
-      background: rgba(5, 8, 15, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(4, 6, 12, 0.9);
+      border: 1px solid rgba(245, 196, 81, 0.28);
       border-radius: 14px;
       padding: 14px 4px;
-      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.05);
+      box-shadow: inset 0 0 18px rgba(245, 196, 81, 0.05);
     }
-    .time-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .time-num { font-size: 22px; font-weight: 800; color: var(--gold); }
     .time-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: 0.6px; }
 
     .preview-media { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
@@ -249,21 +256,21 @@
       height: 78px;
       object-fit: cover;
       border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(245, 196, 81, 0.35);
     }
     .link-box {
-      background: rgba(5, 8, 15, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(4, 6, 12, 0.9);
+      border: 1px solid rgba(245, 196, 81, 0.32);
       border-radius: 12px;
       padding: 12px;
       font-size: 12px;
-      color: var(--accent);
+      color: var(--gold);
       word-break: break-all;
       margin: 12px 0;
     }
     .pin-card {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(245, 196, 81, 0.08);
+      border: 1px solid rgba(245, 196, 81, 0.3);
       border-radius: 12px;
       padding: 12px;
       font-size: 13px;
@@ -271,8 +278,8 @@
       margin-bottom: 12px;
     }
     .seal-card {
-      background: rgba(5, 8, 15, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      background: rgba(4, 6, 12, 0.85);
+      border: 1px solid rgba(245, 196, 81, 0.2);
       border-radius: 14px;
       padding: 14px;
       text-align: center;
@@ -283,18 +290,17 @@
 </head>
 <body>
   <div class="container">
-    <!-- BRAND LOGO HEADER (Visible on all screens) -->
+    <!-- NEW CUSTOM LOGO HEADER -->
     <div class="brand">
       <div class="logo-box">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 22h14"/>
-          <path d="M5 2h14"/>
-          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>
-          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#f5c451" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="11.5" r="2.2" fill="#f5c451"/>
+          <path d="M12 13.7V16.8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
       <div>
-        <span class="brand-name">WishVault</span>
+        <span class="brand-name">HopeVault</span>
         <span class="brand-tag">Seal Today. Open Someday.</span>
       </div>
     </div>
@@ -302,7 +308,7 @@
     <!-- 1. LOGIN PAGE -->
     <div id="loginView">
       <span class="badge">Private Digital Vault</span>
-      <h1>Welcome to WishVault</h1>
+      <h1>Welcome to HopeVault</h1>
       <p class="subtitle">Sign in to seal wishes, photos, and videos that unlock automatically on a special future date.</p>
 
       <div class="field">
@@ -317,7 +323,7 @@
         <label>Password</label>
         <input type="password" id="userPass" placeholder="Create or enter password" />
       </div>
-      <button class="btn" id="loginBtn">Continue to WishVault →</button>
+      <button class="btn" id="loginBtn">Continue to HopeVault →</button>
     </div>
 
     <!-- 2. CREATE CAPSULE PAGE -->
@@ -376,29 +382,29 @@
           <div style="font-weight:600;" id="selectedLabel">Partner — Birthday</div>
           <div style="color:#94a3b8; font-size:11px;">Permanently sealed until chosen date</div>
         </div>
-        <strong>₹49</strong>
+        <strong>₹99</strong>
       </div>
 
-      <button class="btn" id="createBtn">Seal Capsule Forever</button>
+      <button class="btn" id="createBtn">Seal HopeVault Forever • ₹99</button>
     </div>
 
     <!-- 3. SUCCESS PAGE -->
     <div id="successView" class="hidden">
       <span class="badge">Sealed & Locked</span>
-      <h1>WishVault Created!</h1>
+      <h1>HopeVault Created!</h1>
       <p class="subtitle">Share this link and <strong>Receiver PIN</strong> with <strong id="successReceiver"></strong>. It opens automatically on <strong id="successDate"></strong>.</p>
       <div class="link-box" id="shareLink"></div>
       <div class="pin-card">
-        Receiver Unlock PIN: <strong id="showReceiverPin" style="color:#38bdf8; font-size:16px; letter-spacing:2px;"></strong>
+        Receiver Unlock PIN: <strong id="showReceiverPin" style="color:#f5c451; font-size:16px; letter-spacing:2px;"></strong>
       </div>
       <button class="btn" id="previewBtn">Preview Receiver Screen</button>
-      <button class="btn btn-secondary" onclick="showCreate()">Create Another WishVault</button>
+      <button class="btn btn-secondary" onclick="showCreate()">Create Another HopeVault</button>
     </div>
 
     <!-- 4. RECEIVER LOCKED / UNLOCKED VIEW -->
     <div id="capsuleView" class="hidden">
       <div style="text-align:center;">
-        <span class="badge" id="capBadge">WishVault</span>
+        <span class="badge" id="capBadge">HopeVault</span>
         <h1 id="capTitle">For —</h1>
       </div>
 
@@ -419,10 +425,10 @@
           <label>Enter 4-Digit Receiver PIN to Unlock</label>
           <input type="password" id="enterPin" maxlength="4" inputmode="numeric" placeholder="Enter PIN" />
         </div>
-        <button class="btn" id="unlockBtn">Unlock WishVault</button>
+        <button class="btn" id="unlockBtn">Unlock HopeVault</button>
       </div>
 
-      <div id="unlockedBox" class="hidden" style="background:rgba(5,8,15,0.9); border:1px solid #38bdf8; border-radius:14px; padding:16px; margin-top:14px;">
+      <div id="unlockedBox" class="hidden" style="background:rgba(4,6,12,0.9); border:1px solid #f5c451; border-radius:14px; padding:16px; margin-top:14px;">
         <div id="unlockedMsg" style="font-size:14px; line-height:1.6; white-space:pre-wrap;"></div>
         <div id="unlockedMedia" class="preview-media" style="margin-top:12px;"></div>
       </div>
@@ -501,7 +507,7 @@
     const urlId = params.get("id");
     if (urlId) {
       showCapsule(urlId);
-    } else if (localStorage.getItem("wv_user")) {
+    } else if (localStorage.getItem("hv_user")) {
       showCreate();
     }
 
@@ -513,12 +519,12 @@
         alert("Please fill Name, Mobile/Email, and Password.");
         return;
       }
-      localStorage.setItem("wv_user", JSON.stringify({ name, contact }));
+      localStorage.setItem("hv_user", JSON.stringify({ name, contact }));
       showCreate();
     };
 
     function showCreate() {
-      const user = JSON.parse(localStorage.getItem("wv_user") || "{}");
+      const user = JSON.parse(localStorage.getItem("hv_user") || "{}");
       document.getElementById("displayUser").innerText = user.name || "User";
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("successView").classList.add("hidden");
@@ -528,12 +534,12 @@
     }
 
     function logout() {
-      localStorage.removeItem("wv_user");
+      localStorage.removeItem("hv_user");
       location.reload();
     }
 
     document.getElementById("createBtn").onclick = () => {
-      const user = JSON.parse(localStorage.getItem("wv_user") || "{}");
+      const user = JSON.parse(localStorage.getItem("hv_user") || "{}");
       const receiver = document.getElementById("receiver").value.trim();
       const unlockDate = document.getElementById("unlockDate").value;
       const receiverPin = document.getElementById("receiverPin").value.trim();
@@ -551,7 +557,7 @@
         return;
       }
 
-      const id = "WV" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const id = "HV" + Math.random().toString(36).substring(2, 8).toUpperCase();
       const data = {
         sender: user.name || "Sender",
         receiver,
@@ -582,7 +588,7 @@
     function showCapsule(id) {
       const raw = localStorage.getItem("capsule_" + id);
       if (!raw) {
-        alert("Capsule not found in this browser (Demo mode).");
+        alert("HopeVault not found in this browser (Demo mode).");
         return;
       }
       const data = JSON.parse(raw);
