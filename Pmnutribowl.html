@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMnutribowl | Fresh Healthy Breakfast – Nallacheruvu Park</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F8F3;
+      --surface: #FFFFFF;
+      --green: #1B5E20;
+      --green-mid: #2E7D32;
+      --green-soft: #E8F5E9;
+      --gold: #D97706;
+      --gold-bright: #F59E0B;
+      --text: #1A2018;
+      --muted: #5A6557;
+      --border: #E2E8DC;
+      --shadow-3d: 0 14px 30px -10px rgba(27, 94, 32, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      --shadow-btn: 0 6px 0 #113D15, 0 10px 20px rgba(27, 94, 32, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; overflow-x: hidden; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(155deg, #FFFFFF 0%, #EEF4E9 100%);
+      padding: 20px 16px 28px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .logo-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--surface); padding: 8px 14px; border-radius: 50px;
+      box-shadow: var(--shadow-3d); border: 1px solid var(--border);
+    }
+    .logo-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-mid));
+      color: #fff; font-weight: 800; font-size: 13px;
+      display: grid; place-items: center;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+    }
+    .logo-text strong { display: block; font-size: 15px; color: var(--green); line-height: 1.1; }
+    .logo-text span { font-size: 10px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .map-link {
+      text-decoration: none; font-size: 12px; font-weight: 700;
+      color: var(--green); background: var(--green-soft);
+      padding: 8px 12px; border-radius: 10px; border: 1px solid #C8E6C9;
+    }
+
+    h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px; margin-bottom: 10px; }
+    h1 span { color: var(--green); }
+    .hero-sub { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      font-size: 12px; font-weight: 600; background: var(--surface);
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .pill.gold { background: #FFFBEB; border-color: #FDE68A; color: #92400E; box-shadow: 0 3px 0 #FDE68A; }
+
+    .mode-banner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--surface); padding: 10px; border-radius: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-3d);
+      font-size: 12px; text-align: center; font-weight: 700;
+    }
+    .mode-banner div { padding: 8px; border-radius: 10px; background: var(--bg); color: var(--green); }
+
+    /* Menu Grid */
+    .container { max-width: 680px; margin: 0 auto; padding: 22px 16px; }
+    .section-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+    .offer-tag { font-size: 11px; background: #FEF3C7; color: #B45309; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+    .section-note { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+
+    .menu-grid { display: grid; gap: 18px; perspective: 1000px; }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 0 #E3E9DE, 0 18px 28px -12px rgba(27,94,32,0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+    .card:hover, .card:active {
+      transform: translateY(-4px) rotateX(2deg);
+      box-shadow: 0 12px 0 #DCE5D5, 0 24px 36px -12px rgba(27,94,32,0.22);
+    }
+
+    .card-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+    .food-icon {
+      width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0;
+      background: linear-gradient(145deg, #F0F7EC, #DCECD5);
+      border: 1px solid #C8E6C9;
+      display: grid; place-items: center; font-size: 30px;
+      box-shadow: 0 6px 12px rgba(27,94,32,0.12), inset 0 -4px 0 rgba(27,94,32,0.08);
+      transform: translateZ(12px);
+    }
+    .card-info h3 { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .card-info p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .size-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .size-btn {
+      flex: 1; min-width: 120px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.18s ease;
+    }
+    .size-btn.active { background: var(--green-soft); border-color: var(--green); box-shadow: 0 3px 0 #A5D6A7; }
+    .size-name { font-size: 12px; font-weight: 700; color: var(--text); }
+    .size-price { font-size: 13px; font-weight: 800; color: var(--green); }
+    .size-price s { font-size: 11px; color: #8C9689; font-weight: 500; margin-right: 4px; }
+
+    .card-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .parcel-hint { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .qty-ctrl {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green); color: #fff;
+      padding: 6px 10px; border-radius: 10px;
+      box-shadow: 0 4px 0 #113D15;
+    }
+    .qty-btn {
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      width: 24px; height: 24px; border-radius: 6px; font-size: 16px;
+      font-weight: 800; cursor: pointer; display: grid; place-items: center;
+    }
+    .add-btn {
+      background: var(--green); color: #fff; border: none;
+      padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 0 #113D15; transition: transform 0.1s;
+    }
+    .add-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #113D15; }
+
+    /* Sticky Bottom Cart Bar */
+    .cart-bar {
+      position: fixed; bottom: 14px; left: 14px; right: 14px;
+      max-width: 652px; margin: 0 auto;
+      background: rgba(27, 94, 32, 0.96); backdrop-filter: blur(10px);
+      color: #fff; padding: 14px 18px; border-radius: 16px;
+      display: none; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(27,94,32,0.4); z-index: 50; cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-bar strong { font-size: 15px; display: block; }
+    .cart-bar span { font-size: 12px; opacity: 0.9; }
+    .cart-cta {
+      background: var(--gold-bright); color: #1A2018;
+      padding: 9px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;
+    }
+
+    /* Checkout Drawer Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      background: var(--surface); width: 100%; max-width: 680px;
+      border-radius: 24px 24px 0 0; padding: 20px 18px 26px;
+      max-height: 90vh; overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .drawer-head h2 { font-size: 18px; font-weight: 800; }
+    .close-btn { background: var(--bg); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+
+    .delivery-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .dt-btn {
+      padding: 10px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .dt-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+
+    .notice {
+      background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+      font-size: 12px; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; line-height: 1.4;
+    }
+    .input-group { margin-bottom: 10px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .input-group input, .input-group textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-size: 13px; outline: none;
+    }
+    .input-group input:focus, .input-group textarea:focus { border-color: var(--green); }
+
+    .cart-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin: 12px 0; }
+    .cart-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .cart-row:last-child { margin-bottom: 0; }
+
+    .bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .bill-row.total { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+
+    .wa-btn {
+      width: 100%; margin-top: 14px; padding: 14px;
+      background: #25D366; color: #0B3A1D; border: none; border-radius: 14px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 5px 0 #179E49;
+    }
+
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 16px 24px; line-height: 1.6; }
+    footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="logo-badge">
+          <div class="logo-dot">PM</div>
+          <div class="logo-text">
+            <strong>PMnutribowl</strong>
+            <span>Start Fresh, Stay Energised</span>
+          </div>
+        </div>
+        <a class="map-link" href="https://maps.google.com/?q=Nallacheruvu+Park+Kukatpally+Hyderabad" target="_blank">📍 Directions</a>
+      </div>
+
+      <h1>Fresh, Healthy & <span>Affordable</span> Breakfast</h1>
+      <p class="hero-sub">Protein oat bowls, fruit cut bowls & healthy morning essentials made fresh daily at Nallacheruvu Park, Kukatpally.</p>
+
+      <div class="pills">
+        <div class="pill">🕕 6:00 AM – 10:30 AM</div>
+        <div class="pill">📍 Nallacheruvu Park, Kukatpally</div>
+        <div class="pill gold">🔥 Opening Offers Live</div>
+      </div>
+
+      <div class="mode-banner">
+        <div>🏃 Stall Pickup Ready</div>
+        <div>🛵 Rapido Parcel Delivery</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <span>Today's Fresh Menu</span>
+      <span class="offer-tag">Opening Offers</span>
+    </div>
+    <p class="section-note">Parcel Charges: Regular ₹6 | Large ₹10 (auto-added for parcel / Rapido delivery).</p>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <footer>
+    <strong>PMnutribowl</strong> • Nallacheruvu Park, Kukatpally, Hyderabad<br />
+    Open Daily: 6:00 AM – 10:30 AM • WhatsApp: <a href="tel:+919996683667">9996683667</a><br />
+    Instagram: <a href="https://instagram.com/pmnutribowl" target="_blank">@pmnutribowl</a>
+  </footer>
+
+  <!-- Sticky Cart Bar -->
+  <div class="cart-bar" id="cartBar" onclick="openDrawer()">
+    <div>
+      <strong id="barItems">0 items</strong>
+      <span id="barSubtotal">₹0</span>
+    </div>
+    <div class="cart-cta">View Cart & Order →</div>
+  </div>
+
+  <!-- Checkout Drawer -->
+  <div class="overlay" id="overlay" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2>Your Order Summary</h2>
+        <button class="close-btn" onclick="closeDrawer()">✕</button>
+      </div>
+
+      <div class="delivery-toggle">
+        <button class="dt-btn active" id="btnPickup" onclick="setMode('pickup')">🏃 Stall Pickup</button>
+        <button class="dt-btn" id="btnRapido" onclick="setMode('rapido')">🛵 Rapido Parcel</button>
+      </div>
+
+      <div id="rapidoFields" style="display:none;">
+        <div class="notice">
+          <strong>Rapido Parcel Note:</strong> Parcel charges (₹6 Regular / ₹10 Large) are included below. Rapido delivery fee is extra as per app rate, payable directly by the customer.
+        </div>
+        <div class="input-group">
+          <label>Your Name</label>
+          <input type="text" id="custName" placeholder="e.g. Rahul" />
+        </div>
+        <div class="input-group">
+          <label>Drop Location / Landmark (or Maps link)</label>
+          <textarea id="custAddr" rows="2" placeholder="House/Flat no, Street, Kukatpally..."></textarea>
+        </div>
+      </div>
+
+      <div id="pickupOption" style="margin-bottom:10px; font-size:12px; font-weight:600;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="takeawayCheck" onchange="renderBill()" />
+          Need takeaway parcel packing (+₹6 Regular / +₹10 Large)
+        </label>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="bill-row"><span>Items Subtotal</span><span id="billSub">₹0</span></div>
+      <div class="bill-row"><span>Parcel Packing Charges</span><span id="billParcel">₹0</span></div>
+      <div class="bill-row total"><span>Total Payable to PMnutribowl</span><span id="billTotal">₹0</span></div>
+
+      <button class="wa-btn" onclick="sendWhatsApp()">📲 Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const PHONE = "919996683667";
+    const MENU = [
+      {
+        id: "oat_bowl",
+        name: "Fruit & Nut Oat Bowl",
+        icon: "🥣",
+        desc: "Oats, high-protein milk, chia seeds, almonds, pumpkin & sunflower seeds, flaxseed powder, peanut butter, raisins, banana, apple & honey.",
+        variants: [
+          { label: "Regular", price: 59, mrp: 79, parcel: 6 },
+          { label: "Large", price: 89, mrp: 109, parcel: 10 }
+        ]
+      },
+      {
+        id: "choc_oat_bowl",
+        name: "Fruit & Nut Chocolate Oat Bowl",
+        icon: "🍫",
+        desc: "Chocolate oats, high-protein milk, chia seeds, almonds, pumpkin & sunflower seeds, flaxseed powder, peanut butter, raisins, banana, apple & honey.",
+        variants: [
+          { label: "Regular", price: 69, mrp: 89, parcel: 6 },
+          { label: "Large", price: 99, mrp: 119, parcel: 10 }
+        ]
+      },
+      {
+        id: "pb_sandwich",
+        name: "High-Protein Peanut Butter Sandwich",
+        icon: "🥪",
+        desc: "Freshly toasted sandwich loaded with creamy high-protein peanut butter.",
+        variants: [
+          { label: "Regular", price: 49, mrp: 69, parcel: 6 }
+        ]
+      },
+      {
+        id: "boiled_eggs",
+        name: "Boiled Eggs",
+        icon: "🥚",
+        desc: "Freshly boiled protein-rich eggs served warm.",
+        variants: [
+          { label: "1 Egg", price: 15, mrp: 30, parcel: 6 },
+          { label: "2 Eggs", price: 25, mrp: 0, parcel: 6 }
+        ]
+      },
+      {
+        id: "fruit_cut",
+        name: "Fruit Cut Bowl",
+        icon: "🍉",
+        desc: "Papaya, apple, guava, watermelon, pomegranate & banana.",
+        variants: [
+          { label: "Regular", price: 39, mrp: 59, parcel: 6 },
+          { label: "Large", price: 59, mrp: 79, parcel: 10 }
+        ]
+      },
+      {
+        id: "green_tea",
+        name: "Green Tea",
+        icon: "🍵",
+        desc: "Warm refreshing green tea to kickstart your morning.",
+        variants: [
+          { label: "Cup", price: 15, mrp: 20, parcel: 6 }
+        ]
+      }
+    ];
+
+    const selectedVariant = {};
+    MENU.forEach(item => selectedVariant[item.id] = 0);
+    const cart = {}; // key: itemId|variantIdx -> qty
+    let mode = "pickup";
+
+    function keyOf(id, vIdx) { return `${id}|${vIdx}`; }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = MENU.map(item => {
+        const vIdx = selectedVariant[item.id];
+        const v = item.variants[vIdx];
+        const qty = cart[keyOf(item.id, vIdx)] || 0;
+
+        const variantsHTML = item.variants.map((vr, i) => `
+          <button class="size-btn ${i === vIdx ? 'active' : ''}" onclick="selectSize('${item.id}', ${i})">
+            <span class="size-name">${vr.label}</span>
+            <span class="size-price">${vr.mrp ? `<s>₹${vr.mrp}</s>` : ''}₹${vr.price}</span>
+          </button>
+        `).join("");
+
+        const actionHTML = qty > 0 ? `
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, -1)">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, 1)">+</button>
+          </div>
+        ` : `<button class="add-btn" onclick="changeQty('${item.id}', ${vIdx}, 1)">Add +</button>`;
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="food-icon">${item.icon}</div>
+              <div class="card-info">
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+              </div>
+            </div>
+            <div class="size-row">${variantsHTML}</div>
+            <div class="card-bottom">
+              <span class="parcel-hint">Parcel: +₹${v.parcel} if packed</span>
+              ${actionHTML}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectSize(id, idx) {
+      selectedVariant[id] = idx;
+      renderMenu();
+    }
+
+    function changeQty(id, vIdx, delta) {
+      const k = keyOf(id, vIdx);
+      cart[k] = (cart[k] || 0) + delta;
+      if (cart[k] <= 0) delete cart[k];
+      renderMenu();
+      updateBar();
+      if (document.getElementById("overlay").classList.contains("open")) renderBill();
+    }
+
+    function getTotals() {
+      let count = 0, sub = 0, parcel = 0;
+      const lines = [];
+      for (const [k, qty] of Object.entries(cart)) {
+        const [id, vIdxStr] = k.split("|");
+        const item = MENU.find(m => m.id === id);
+        const v = item.variants[Number(vIdxStr)];
+        count += qty;
+        sub += v.price * qty;
+        parcel += v.parcel * qty;
+        lines.push({ name: item.name, size: v.label, qty, total: v.price * qty });
+      }
+      const applyParcel = (mode === "rapido") || document.getElementById("takeawayCheck").checked;
+      const finalParcel = applyParcel ? parcel : 0;
+      return { count, sub, parcel: finalParcel, total: sub + finalParcel, lines };
+    }
+
+    function updateBar() {
+      const t = getTotals();
+      const bar = document.getElementById("cartBar");
+      if (t.count > 0) {
+        bar.classList.add("show");
+        document.getElementById("barItems").textContent = `${t.count} item${t.count > 1 ? 's' : ''} added`;
+        document.getElementById("barSubtotal").textContent = `Subtotal ₹${t.sub}`;
+      } else {
+        bar.classList.remove("show");
+        closeDrawer();
+      }
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("btnPickup").classList.toggle("active", m === "pickup");
+      document.getElementById("btnRapido").classList.toggle("active", m === "rapido");
+      document.getElementById("rapidoFields").style.display = m === "rapido" ? "block" : "none";
+      document.getElementById("pickupOption").style.display = m === "pickup" ? "block" : "none";
+      renderBill();
+    }
+
+    function renderBill() {
+      const t = getTotals();
+      document.getElementById("cartList").innerHTML = t.lines.map(l => `
+        <div class="cart-row">
+          <span><strong>${l.qty}x</strong> ${l.name} (${l.size})</span>
+          <span>₹${l.total}</span>
+        </div>
+      `).join("");
+      document.getElementById("billSub").textContent = `₹${t.sub}`;
+      document.getElementById("billParcel").textContent = `₹${t.parcel}`;
+      document.getElementById("billTotal").textContent = `₹${t.total}`;
+    }
+
+    function openDrawer() {
+      renderBill();
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    function sendWhatsApp() {
+      const t = getTotals();
+      if (t.count === 0) return;
+
+      let msg = `🌿 *New Order – PMnutribowl* 🌿\n`;
+      msg += `━━━━━━━━━━━━━━━━\n`;
+      t.lines.forEach(l => {
+        msg += `• ${l.qty}x ${l.name} (${l.size}) — ₹${l.total}\n`;
+      });
+      msg += `━━━━━━━━━━━━━━━━\n`;
+      msg += `Items Subtotal: ₹${t.sub}\n`;
+      msg += `Parcel Charges: ₹${t.parcel}\n`;
+      msg += `*Total Payable: ₹${t.total}*\n\n`;
+
+      if (mode === "rapido") {
+        const name = document.getElementById("custName").value.trim() || "Not provided";
+        const addr = document.getElementById("custAddr").value.trim() || "Will share live location";
+        msg += `🛵 *Mode:* Rapido Parcel Delivery\n`;
+        msg += `👤 *Name:* ${name}\n`;
+        msg += `📍 *Drop Location:* ${addr}\n`;
+        msg += `_(Note: Rapido delivery fee extra, borne by customer)_`;
+      } else {
+        const packed = document.getElementById("takeawayCheck").checked ? "Takeaway Packed" : "Have at Stall";
+        msg += `🏃 *Mode:* Stall Pickup (Nallacheruvu Park)\n`;
+        msg += `📦 *Preference:* ${packed}`;
+      }
+
+      const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
